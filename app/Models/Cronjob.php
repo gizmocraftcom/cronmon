@@ -16,7 +16,11 @@ class Cronjob extends Model
     protected $fillable = [
         'name', 'period', 'period_units', 'grace', 'grace_units', 'email', 'is_silenced', 'user_id', 'uuid', 'team_id', 'notes', 'is_logging', 'fallback_email', 'cron_schedule', 'last_run',
     ];
-    protected $dates = ['last_run', 'last_alerted'];
+
+    protected $casts = [
+        'last_run' => 'datetime',
+        'last_alerted' => 'datetime',
+    ];
 
     public $units = [
         'minute' => 'Minutes',

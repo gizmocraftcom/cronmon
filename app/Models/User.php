@@ -27,6 +27,15 @@ class User extends Authenticatable implements CanResetPassword
         'password', 'remember_token',
     ];
 
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'password' => 'hashed',
+    ];
+
     protected $jobemail;
 
     public function jobs()

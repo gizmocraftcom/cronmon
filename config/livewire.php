@@ -55,7 +55,7 @@ return [
     |
     */
 
-    'middleware_group'  => 'web',
+    // 'middleware_group'  => 'web',
 
     /*
     |--------------------------------------------------------------------------
@@ -71,6 +71,6 @@ return [
     |
     */
 
-    'manifest_path' => null,
+    // 'manifest_path' => null,
 
 ];

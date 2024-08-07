@@ -22,7 +22,7 @@
     </div>
 
     <div class="mb-2 text-right">
-        <input placeholder="Filter..." wire:model="filter" class="w-full md:w-1/4 shadow appearance-none border focus:border-grey-dark rounded py-2 px-3 text-grey-darker leading-tight" type="text" autofocus>
+        <input placeholder="Filter..." wire:model.live="filter" class="w-full md:w-1/4 shadow appearance-none border focus:border-grey-dark rounded py-2 px-3 text-grey-darker leading-tight" type="text" autofocus>
     </div>
 
     <div class="md:flex md:flex-row hidden justify-between p-4 hover:bg-grey-lightest font-semibold border-b-2 border-orange">

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3158ab2972f3639021994a558d2c52cf",
+    "content-hash": "75c4a3ea0a4a88ffaae961de199d75fd",
     "packages": [
         {
             "name": "brick/math",
@@ -3332,8 +3332,14 @@
             "version": "dev-master",
             "source": {
                 "type": "git",
-                "url": "git@github.com:bryanrscott/sneaker.git",
+                "url": "https://github.com/bryanrscott/sneaker.git",
                 "reference": "a4b39e999e5bb1d9719c66e289eee62d98ce42eb"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/bryanrscott/sneaker/zipball/a4b39e999e5bb1d9719c66e289eee62d98ce42eb",
+                "reference": "a4b39e999e5bb1d9719c66e289eee62d98ce42eb",
+                "shasum": ""
             },
             "require": {
                 "illuminate/config": "^8.0 | ^9.0 | ^10.0 | ^11.0",
@@ -3375,6 +3381,9 @@
                 "exceptions",
                 "laravel"
             ],
+            "support": {
+                "source": "https://github.com/bryanrscott/sneaker/tree/master"
+            },
             "time": "2024-03-19T21:45:48+00:00"
         },
         {

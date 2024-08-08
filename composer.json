@@ -7,6 +7,12 @@
         "laravel"
     ],
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "git",
+            "url":  "git@github.com:bryanrscott/sneaker.git"
+        }
+    ],
     "require": {
         "php": "^8.0",
         "guzzlehttp/guzzle": "^7.0.1",
@@ -15,7 +21,8 @@
         "laravel/tinker": "^2.0",
         "laravel/ui": "^4.0",
         "livewire/livewire": "^3.4",
-        "ramsey/uuid": "^4.0"
+        "ramsey/uuid": "^4.0",
+        "squareboat/sneaker": "dev-master"
     },
     "require-dev": {
         "spatie/laravel-ignition": "^2.0",

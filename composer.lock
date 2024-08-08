@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "623eb1fca87d6c5736816dcae2159d74",
+    "content-hash": "3158ab2972f3639021994a558d2c52cf",
     "packages": [
         {
             "name": "brick/math",
@@ -2310,12 +2310,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "6d70929398e4414cc52055242990cd609f54a29b"
+                "reference": "736c567e257dbe0fcf6ce81b4d6dbe05c6899f96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/6d70929398e4414cc52055242990cd609f54a29b",
-                "reference": "6d70929398e4414cc52055242990cd609f54a29b",
+                "url": "https://api.github.com/repos/nette/utils/zipball/736c567e257dbe0fcf6ce81b4d6dbe05c6899f96",
+                "reference": "736c567e257dbe0fcf6ce81b4d6dbe05c6899f96",
                 "shasum": ""
             },
             "require": {
@@ -2388,7 +2388,7 @@
                 "issues": "https://github.com/nette/utils/issues",
                 "source": "https://github.com/nette/utils/tree/v4.0.5"
             },
-            "time": "2024-08-07T12:47:39+00:00"
+            "time": "2024-08-07T15:39:19+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -3326,6 +3326,56 @@
                 }
             ],
             "time": "2024-04-27T21:32:50+00:00"
+        },
+        {
+            "name": "squareboat/sneaker",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:bryanrscott/sneaker.git",
+                "reference": "a4b39e999e5bb1d9719c66e289eee62d98ce42eb"
+            },
+            "require": {
+                "illuminate/config": "^8.0 | ^9.0 | ^10.0 | ^11.0",
+                "illuminate/console": "^8.0 | ^9.0 | ^10.0 | ^11.0",
+                "illuminate/log": "^8.0 | ^9.0 | ^10.0 | ^11.0",
+                "illuminate/mail": "^8.0 | ^9.0 | ^10.0 | ^11.0",
+                "illuminate/queue": "^8.0 | ^9.0 | ^10.0 | ^11.0",
+                "illuminate/support": "^8.0 | ^9.0 | ^10.0 | ^11.0",
+                "illuminate/view": "^8.0 | ^9.0 | ^10.0 | ^11.0",
+                "php": ">=7.3",
+                "symfony/error-handler": "~5.1 | ^6.0 | ^7.0"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "SquareBoat\\Sneaker\\SneakerServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SquareBoat\\Sneaker\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Amit Gupta",
+                    "email": "akaamitgupta@gmail.com"
+                }
+            ],
+            "description": "An easy way to send emails with stack trace whenever an exception occurs on the server for Laravel Applications.",
+            "keywords": [
+                "email",
+                "exceptions",
+                "laravel"
+            ],
+            "time": "2024-03-19T21:45:48+00:00"
         },
         {
             "name": "symfony/clock",
@@ -8581,7 +8631,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "squareboat/sneaker": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

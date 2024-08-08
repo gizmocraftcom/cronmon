@@ -9,8 +9,8 @@
     "license": "MIT",
     "repositories": [
         {
-            "type": "git",
-            "url":  "git@github.com:bryanrscott/sneaker.git"
+            "type": "vcs",
+            "url": "https://github.com/bryanrscott/sneaker"
         }
     ],
     "require": {

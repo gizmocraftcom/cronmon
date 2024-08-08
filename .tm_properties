@@ -1,0 +1,13 @@
+# Variables
+# TM_PHP_CS_FIXER_OPTIONS = "--fixers=encoding,short_tag,short_echo_tag,braces,elseif,eof_ending,function_call_space,function_declaration,line_after_namespace,linefeed,method_argument_space,parenthesis,php_closing_tag,single_line_after_imports,trailing_spaces,-indentation"
+
+# Settings
+# excludeInFolderSearch = "{$excludeInFolderSearch,attachments,temp/cache,temp/session}"
+
+[ "*.php" ]
+tabSize = 4
+softTabs = true
+
+[ "*.yml" ]
+tabSize = 4
+softTabs = true

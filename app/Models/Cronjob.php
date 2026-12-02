@@ -185,6 +185,9 @@ class Cronjob extends Model
         $this->last_run = Carbon::now();
         $this->save();
         if ($this->is_logging) {
+            if (is_array($data)) {
+                $data = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR);
+            }
             $this->pings()->save(new Ping(['data' => $data]));
         }
     }

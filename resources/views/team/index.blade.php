@@ -7,31 +7,29 @@
             <span class="flex-1">All teams</span>
         </h4>
     </div>
-    <div class="flex p-4 border-b-2 border-orange-500">
-        <span class="font-semibold flex-1">
-            Name
-        </span>
-        <span class="font-semibold flex-1">
-            No. Members
-        </span>
-        <span class="font-semibold flex-1">
-            No. Jobs
-        </span>
+    <div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">No. Members</th>
+                <th scope="col">No. Jobs</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach ($teams as $team)
+            <tr>
+                <td>
+                    <a class="text-orange-500" href="{{{ route('team.show', $team->id) }}}">
+                        {{ $team->name }}
+                    </a>
+                </td>
+                <td>{{ $team->members->count() }}</td>
+                <td>{{ $team->jobs->count() }}</td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
     </div>
-    @foreach ($teams as $team)
-        <div class="flex p-4">
-            <span class="flex-1">
-                <a class="text-orange-500" href="{{{ route('team.show', $team->id) }}}">
-                    {{ $team->name }}
-                </a>
-            </span>
-            <span class="flex-1">
-                {{ $team->members->count() }}
-            </span>
-            <span class="flex-1">
-                {{ $team->jobs->count() }}
-            </span>
-        </div>
-    @endforeach
 </div>
 @endsection

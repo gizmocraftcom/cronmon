@@ -10,37 +10,37 @@
             </span>
     </h4>
 </div>
-<div class="hidden md:flex justify-between p-4 font-semibold border-b-2 border-orange-500">
-	<span class="flex-1">Username</span>
-	<span class="flex-1">Email</span>
-	<span class="flex-1">No. Jobs</span>
-	<span class="flex-1">Is Admin?</span>
+<div class="table-wrap">
+<table class="data-table">
+	<thead>
+		<tr>
+			<th scope="col">Username</th>
+			<th scope="col">Email</th>
+			<th scope="col">No. Jobs</th>
+			<th scope="col">Is Admin?</th>
+		</tr>
+	</thead>
+	<tbody>
+	@foreach ($users as $user)
+		<tr>
+			<td>
+				<a class="text-orange-500" href="{{{ route('user.show', $user->id) }}}">
+					{{ $user->username }}
+				</a>
+				@if ($user->is_silenced)
+					<span class="inline-block w-4 h-4" title="Alarms silenced">
+						<i class="fa-regular fa-bell"></i>
+					</span>
+				@endif
+			</td>
+			<td>{{ $user->email }}</td>
+			<td>{{ $user->jobs()->count() }}</td>
+			<td>{{ $user->is_admin ? 'Yes' : 'No' }}</td>
+		</tr>
+	@endforeach
+	</tbody>
+</table>
 </div>
-@foreach ($users as $user)
-	<div class="flex-col flex border-b-2 border-orange-100 md:border-none md:flex-row justify-between p-4 hover:bg-orange-50">
-		<span class="flex-1">
-			<a class="text-orange-500" href="{{{ route('user.show', $user->id) }}}">
-				{{ $user->username }}
-			</a>
-			@if ($user->is_silenced)
-				<span class="inline-block w-4 h-4" title="Alarms silenced">
-					<i class="fa-regular fa-bell"></i>
-				</span>
-			@endif
-		</span>
-		<span class="flex-1">
-			{{ $user->email }}
-		</span>
-		<span class="flex-1">
-			<span class="inline font-semibold md:hidden">No. Jobs: </span>
-			{{ $user->jobs()->count() }}
-		</span>
-		<span class="flex-1">
-			<span class="inline font-semibold md:hidden">Admin? </span>
-			{{ $user->is_admin ? 'Yes' : 'No' }}
-		</span>
-	</div>
-@endforeach
 </div>
 
 @endsection

@@ -91,6 +91,23 @@
   .button-danger:focus {
     @apply bg-red-500;
   }
+
+  /* Data tables: wrap in .table-wrap so wide tables scroll on small screens. */
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left;
+  }
+  .data-table th {
+    @apply p-4 font-semibold border-b-2 border-orange-500 whitespace-nowrap;
+  }
+  .data-table td {
+    @apply p-4 align-top;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-gray-50;
+  }
 }
 
 /* Bell animations, ported from animate.css 3.5.1 (MIT, Daniel Eden). */

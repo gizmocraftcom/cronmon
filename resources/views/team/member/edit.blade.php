@@ -12,32 +12,28 @@
         <h3 class="title mb-2">
             Current Members
         </h3>
-        <div class="flex p-4 border-b-2 border-orange-500">
-            <span class="flex-1">
-                Name
-            </span>
-            <span class="flex-1">
-                Email
-            </span>
-            <span class="flex-1">
-                Remove?
-            </span>
+        <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Remove?</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach ($team->members as $member)
+                <tr>
+                    <td>{{ $member->username }}</td>
+                    <td>{{ $member->email }}</td>
+                    <td>
+                        <input type="checkbox" name="remove[{{ $member->id }}]" value="{{ $member->id }}" aria-label="Remove {{ $member->username }}">
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
         </div>
-        @foreach ($team->members as $member)
-            <div class="flex p-4">
-                <span class="flex-1">
-                    {{ $member->username }}
-                </span>
-                <span class="flex-1">
-                    {{ $member->email }}
-                </span>
-                <span class="flex-1">
-                    <label class="checkbox">
-                        <input type="checkbox" name="remove[{{ $member->id }}]" value="{{ $member->id }}">
-                    </label>
-                </span>
-            </div>
-        @endforeach
         <h3 class="title mb-2 mt-4">
             Add a new member
         </h3>

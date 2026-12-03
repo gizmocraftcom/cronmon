@@ -24,7 +24,7 @@
 			</a>
 			@if ($user->is_silenced)
 				<span class="inline-block w-4 h-4" title="Alarms silenced">
-					<i class="fa fa-bell-o"></i>
+					<i class="fa-regular fa-bell"></i>
 				</span>
 			@endif
 		</span>

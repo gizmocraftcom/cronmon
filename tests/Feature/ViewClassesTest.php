@@ -123,4 +123,59 @@ class ViewClassesTest extends TestCase
 
         $this->assertSame([], $violations, "Banned classes found:\n" . implode("\n", $violations));
     }
+
+    /**
+     * Validates: Requirements 7.4, 7.5
+     */
+    #[Test]
+    public function views_contain_no_font_awesome_4_classes(): void
+    {
+        $violations = [];
+
+        foreach ($this->viewFiles() as $rel => $path) {
+            foreach ($this->classTokens(file_get_contents($path)) as $line => $tokens) {
+                foreach ($tokens as $token) {
+                    $base = $this->stripVariants($token);
+                    // FA4 base class `fa` on its own, or an outline icon name such as fa-bell-o.
+                    if ($base === 'fa' || preg_match('/^fa-.+-o$/', $base)) {
+                        $violations[] = "resources/views/{$rel}:{$line} Font Awesome 4 class '{$token}'";
+                    }
+                }
+            }
+        }
+
+        $this->assertSame([], $violations, "Font Awesome 4 classes found:\n" . implode("\n", $violations));
+    }
+
+    /**
+     * Validates: Requirements 7.4, 7.5
+     */
+    #[Test]
+    public function sources_contain_no_font_awesome_cdn_urls(): void
+    {
+        $resources = realpath(__DIR__ . '/../../resources');
+        $violations = [];
+
+        foreach (['views', 'css', 'js'] as $dir) {
+            $root = $resources . '/' . $dir;
+            if (!is_dir($root)) {
+                continue;
+            }
+            $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS));
+            foreach ($it as $file) {
+                $rel = substr($file->getPathname(), strlen($resources) + 1);
+                if (str_starts_with($rel, 'views/vendor/')) {
+                    continue;
+                }
+                $lines = file($file->getPathname(), FILE_IGNORE_NEW_LINES) ?: [];
+                foreach ($lines as $i => $text) {
+                    if (preg_match('~cdnjs\.cloudflare\.com|use\.fontawesome\.com|kit\.fontawesome\.com|(?:https?:)?//[^\s"\']*fontawesome~i', $text)) {
+                        $violations[] = "resources/{$rel}:" . ($i + 1) . ' CDN URL';
+                    }
+                }
+            }
+        }
+
+        $this->assertSame([], $violations, "CDN URLs found:\n" . implode("\n", $violations));
+    }
 }

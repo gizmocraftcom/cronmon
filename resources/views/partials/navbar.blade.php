@@ -11,7 +11,7 @@
             My account
             @if (Auth::user()->is_silenced)
               <span class="inline-block w-4 h-4" title="Account is silenced">
-                <i class="fa fa-bell-o" aria-hidden="true"></i>
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
               </span>
             @endif
           </a>

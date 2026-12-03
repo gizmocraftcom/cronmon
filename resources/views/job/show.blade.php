@@ -8,9 +8,9 @@
             Job details
             @if ($job->isAwol())
                 @if ($job->is_silenced)
-                    <i class="fa fa-bell-o animated infinite tada" title="Awol - silenced"></i>
+                    <i class="fa-regular fa-bell animated infinite tada" title="Awol - silenced"></i>
                 @else
-                    <i class="fa fa-bell animated infinite tada" title="Awol - alerting"></i>
+                    <i class="fa-solid fa-bell animated infinite tada" title="Awol - alerting"></i>
                 @endif
             @endif
         </span>

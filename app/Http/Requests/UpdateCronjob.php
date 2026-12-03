@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Cronjob;
+use App\Rules\AssignableTeam;
 use App\Rules\ValidCronExpression;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -51,8 +52,15 @@ class UpdateCronjob extends FormRequest
             'period_units' => 'required|in:minute,day,hour,week',
             'grace' => 'required|min:1',
             'grace_units' => 'required|in:minute,day,hour,week',
-            'email' => 'emails',
             'cron_schedule' => ['nullable', new ValidCronExpression],
+            'email' => 'nullable|emails',
+            'fallback_email' => 'nullable|string|max:255',
+            'notes' => 'nullable|string',
+            'is_silenced' => 'sometimes|boolean',
+            'is_logging' => 'sometimes|boolean',
+            'team_id' => ['nullable', new AssignableTeam($this->user(), Cronjob::find($this->id)?->team_id)],
+            'user_id' => ['sometimes', 'integer', 'exists:users,id'],
+            'regenerate_uuid' => 'sometimes|boolean',
         ];
     }
 }

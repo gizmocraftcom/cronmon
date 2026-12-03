@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\AssignableTeam;
 use App\Rules\ValidCronExpression;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -36,7 +37,7 @@ class StoreTemplate extends FormRequest
             'grace' => 'required|min:1',
             'grace_units' => 'required|in:minute,day,hour,week',
             'cron_schedule' => ['nullable', new ValidCronExpression],
-            'team_id' => 'nullable|integer',
+            'team_id' => ['nullable', new AssignableTeam($this->user())],
             'email' => 'nullable|email',
         ];
     }

@@ -240,4 +240,80 @@ class CronjobApiCrudTest extends TestCase
             'data' => $job->toArray(),
         ]);
     }
+
+    #[Test]
+    public function the_api_cannot_change_another_users_job_and_creates_the_callers_own_instead(): void
+    {
+        $owner = User::factory()->create();
+        $caller = User::factory()->create(['api_key' => 'caller-key']);
+        $theirs = Cronjob::factory()->create(['name' => 'backup', 'cron_schedule' => '0 1 * * *', 'user_id' => $owner->id, 'team_id' => null]);
+
+        $this->postJson(route('api.cronjob.update'), [
+            'api_key' => 'caller-key',
+            'name' => 'backup',
+            'schedule' => '*/5 * * * *',
+        ])->assertOk();
+
+        $this->assertSame('0 1 * * *', $theirs->fresh()?->cron_schedule);
+        $this->assertDatabaseHas('cronjobs', ['name' => 'backup', 'user_id' => $caller->id, 'cron_schedule' => '*/5 * * * *']);
+        $this->assertSame(2, Cronjob::where('name', 'backup')->count());
+    }
+
+    #[Test]
+    public function a_team_member_can_update_a_team_job_via_the_api(): void
+    {
+        $owner = User::factory()->create();
+        $member = User::factory()->create(['api_key' => 'member-key']);
+        $team = Team::factory()->create();
+        $team->members()->attach([$owner->id, $member->id]);
+        $job = Cronjob::factory()->create(['name' => 'team-backup', 'cron_schedule' => '0 1 * * *', 'user_id' => $owner->id, 'team_id' => $team->id]);
+
+        $this->postJson(route('api.cronjob.update'), [
+            'api_key' => 'member-key',
+            'name' => 'team-backup',
+            'schedule' => '0 2 * * *',
+        ])->assertOk();
+
+        $job->refresh();
+        $this->assertSame('0 2 * * *', $job->cron_schedule);
+        $this->assertSame($owner->id, $job->user_id);
+        $this->assertSame($team->id, $job->team_id);
+        $this->assertSame(1, Cronjob::where('name', 'team-backup')->count());
+    }
+
+    #[Test]
+    public function the_api_prefers_the_callers_own_job_over_a_team_or_other_job_with_the_same_name(): void
+    {
+        $caller = User::factory()->create(['api_key' => 'caller-key', 'is_admin' => true]);
+        $teammate = User::factory()->create();
+        $team = Team::factory()->create();
+        $team->members()->attach([$caller->id, $teammate->id]);
+        $other = Cronjob::factory()->create(['name' => 'dup', 'cron_schedule' => '0 1 * * *', 'user_id' => User::factory()->create()->id, 'team_id' => null]);
+        $teamJob = Cronjob::factory()->create(['name' => 'dup', 'cron_schedule' => '0 1 * * *', 'user_id' => $teammate->id, 'team_id' => $team->id]);
+        $own = Cronjob::factory()->create(['name' => 'dup', 'cron_schedule' => '0 1 * * *', 'user_id' => $caller->id, 'team_id' => null]);
+
+        $this->postJson(route('api.cronjob.update'), ['api_key' => 'caller-key', 'name' => 'dup', 'schedule' => '0 3 * * *'])->assertOk();
+        $this->assertSame('0 3 * * *', $own->fresh()?->cron_schedule);
+        $this->assertSame('0 1 * * *', $teamJob->fresh()?->cron_schedule);
+        $this->assertSame('0 1 * * *', $other->fresh()?->cron_schedule);
+
+        $own->delete();
+        $this->postJson(route('api.cronjob.update'), ['api_key' => 'caller-key', 'name' => 'dup', 'schedule' => '0 4 * * *'])->assertOk();
+        $this->assertSame('0 4 * * *', $teamJob->fresh()?->cron_schedule);
+        $this->assertSame('0 1 * * *', $other->fresh()?->cron_schedule);
+    }
+
+    #[Test]
+    public function an_admin_can_update_any_job_via_the_api_like_in_the_web_app(): void
+    {
+        $owner = User::factory()->create();
+        User::factory()->create(['api_key' => 'admin-key', 'is_admin' => true]);
+        $job = Cronjob::factory()->create(['name' => 'someones-job', 'cron_schedule' => '0 1 * * *', 'user_id' => $owner->id, 'team_id' => null]);
+
+        $this->postJson(route('api.cronjob.update'), ['api_key' => 'admin-key', 'name' => 'someones-job', 'schedule' => '0 5 * * *'])->assertOk();
+
+        $this->assertSame('0 5 * * *', $job->fresh()?->cron_schedule);
+        $this->assertSame($owner->id, $job->fresh()?->user_id);
+        $this->assertSame(1, Cronjob::where('name', 'someones-job')->count());
+    }
 }

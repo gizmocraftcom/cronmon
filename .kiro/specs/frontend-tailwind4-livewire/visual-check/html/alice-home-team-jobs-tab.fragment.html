@@ -1,0 +1,63 @@
+<div wire:id="kHfAcCYmRjDcuX1AbqoD" wire:name="job-tabs">
+    <div class="flex justify-between mb-2">
+      <ul class="list-none p-0 flex">
+        <li class="mr-1 border-b-2 border-transparent hover:border-orange-500">
+            <a wire:click.prevent="selectTab('mine')" id="yourjobs" href="#" class="text-xl inline-block py-2 px-4 text-orange-600 hover:text-orange-800 font-normal">
+                Your jobs
+            </a>
+        </li>
+        <li id="teamjobstab" class="border-b-2 border-orange-300">
+            <a wire:click.prevent="selectTab('team-jobs')" id="teamjobs" href="#" class="text-xl inline-block py-2 px-4 text-orange-600 hover:text-orange-800 font-normal">
+                Team jobs
+            </a>
+        </li>
+       </ul>
+    </div>
+    <!--[if BLOCK]><![endif]-->        <div>
+            <div wire:key="jobs-team" wire:snapshot="{&quot;data&quot;:{&quot;source&quot;:&quot;team-jobs&quot;,&quot;subjectId&quot;:null,&quot;filter&quot;:&quot;&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;LwKJldEVtUiNeT6t7wg7&quot;,&quot;name&quot;:&quot;job-list&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;origin&quot;:&quot;http:\/\/127.0.0.1:38090&quot;,&quot;route&quot;:{&quot;uri&quot;:&quot;\/&quot;,&quot;domain&quot;:null},&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;bbfa175f2fdfccf8b0b543a4e8b642dfcbd3bc1f5990f87ab1d80ef885eae2fd&quot;}" wire:effects="[]" wire:id="LwKJldEVtUiNeT6t7wg7" wire:name="job-list">
+<div class="mb-2 text-right">
+    <input placeholder="Filter..." wire:model.live.debounce.300ms="filter" class="w-full md:w-1/4 shadow appearance-none border focus:border-gray-500 rounded py-2 px-3 text-gray-600 leading-tight" type="text" name="filter" autofocus>
+</div>
+<div class="md:flex md:flex-row hidden justify-between p-4 hover:bg-gray-50 font-semibold border-b-2 border-orange-500">
+    <div class="flex-1 flex-col md:flex-row">
+        <div class="flex flex-col md:flex-row">
+            <div class="flex-initial text-center text-orange-800 pr-4 w-8">
+            </div>
+            <div class="flex-1 ">
+                Name
+            </div>
+            <div class="flex-1 text-orange-800">Schedule</div>
+            <div class="flex-1 text-orange-800">Last Run</div>
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->        </div>
+    </div>
+    <!--[if BLOCK]><![endif]-->        <div class="flex-1 text-orange-800">
+            URI
+        </div>
+    <!--[if ENDBLOCK]><![endif]--></div>
+<!--[if BLOCK]><![endif]-->        <div
+        wire:key="job-1"
+        class="flex flex-col md:flex-row justify-between p-4 mb-4 md:mb-0 shadow md:shadow-none hover:bg-gray-50"
+    >
+        <div class="flex-1 flex-col md:flex-row">
+            <div class="flex flex-col md:flex-row">
+                <div class="flex-initial text-left md:text-center mb-2 md:mb-0 text-orange-800 pr-4">
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]-->                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path class="heroicon-ui" d="M12.76 3.76a6 6 0 0 1 8.48 8.48l-8.53 8.54a1 1 0 0 1-1.42 0l-8.53-8.54a6 6 0 0 1 8.48-8.48l.76.75.76-.75zm7.07 7.07a4 4 0 1 0-5.66-5.66l-1.46 1.47a1 1 0 0 1-1.42 0L9.83 5.17a4 4 0 1 0-5.66 5.66L12 18.66l7.83-7.83z"/></svg>
+                        </span>
+                    <!--[if ENDBLOCK]><![endif]-->                </div>
+                <div class="flex-1 ">
+                    <a href="http://127.0.0.1:38090/job/1" class="text-orange-500 hover:text-orange-600">
+                        nightly-backup
+                    </a>
+                </div>
+                <div class="flex-1 text-orange-800">0 2 * * *</div>
+                <div class="flex-1 text-orange-800" title="03/12/2026 12:46">3 minutes ago</div>
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        </div>
+        <!--[if BLOCK]><![endif]-->            <div class="flex-1 text-orange-800">
+                http://127.0.0.1:38090/ping/c0fda959-a257-4e7d-9d03-d87dd1c0fded
+            </div>
+        <!--[if ENDBLOCK]><![endif]-->    </div>
+<!--[if ENDBLOCK]><![endif]--></div>
+        </div>
+    <!--[if ENDBLOCK]><![endif]--></div>

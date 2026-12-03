@@ -1,0 +1,127 @@
+{
+  "pbtResults": {
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796223482313
+    },
+    "3.2 Verify bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796223622146
+    },
+    "3.3 Verify preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1796223659270
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223353895
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223358412
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223424471
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223353939
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223429100
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223491528
+      }
+    ],
+    "3.1 Implement the fix": [
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223353976
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223493737
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223605527
+      }
+    ],
+    "3.2 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223354019
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223610999
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223628631
+      }
+    ],
+    "3.3 Verify preservation tests still pass": [
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223354054
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223631033
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223664640
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223354079
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223666974
+      },
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223876761
+      }
+    ],
+    "3. Fix for array `data` crashing the ping endpoint": [
+      {
+        "executionId": "fcee0c43-3d7f-4508-a807-e0f8df6bff49",
+        "chatSessionId": "sess_7454d66a-a84e-4e1d-ab70-41645063eb5a",
+        "timestamp": 1796223664669
+      }
+    ]
+  }
+}

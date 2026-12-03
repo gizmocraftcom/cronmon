@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="Upz4g6HHGLdpGbMeLRpgg4l9KLE7Xxj4FjUAt2OV">
+
+    <title>Cronmon</title>
+
+    <!-- Styles -->
+    <link rel="preload" as="style" href="http://127.0.0.1:38090/build/assets/app-Vxsk4FZo.css" /><link rel="modulepreload" as="script" href="http://127.0.0.1:38090/build/assets/app-BvRk9kiK.js" /><link rel="stylesheet" href="http://127.0.0.1:38090/build/assets/app-Vxsk4FZo.css" data-navigate-track="reload" /><script type="module" src="http://127.0.0.1:38090/build/assets/app-BvRk9kiK.js" data-navigate-track="reload"></script>
+    <link rel="shortcut icon" href="http://127.0.0.1:38090/favicon.ico">
+    <!-- Scripts -->
+    <script>
+        window.Laravel = {"csrfToken":"Upz4g6HHGLdpGbMeLRpgg4l9KLE7Xxj4FjUAt2OV"}    </script>
+    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+<body class="bg-gray-50">
+    <div id="app">
+
+        <nav class="flex items-center justify-between flex-wrap border-b-2 border-orange-500 bg-gray-50 p-6 shadow">
+  <div class="md:flex md:grow md:items-center">
+    <div class="">
+      <a class="font-semibold pr-4 text-orange-600 hover:text-orange-600 text-xl tracking-tight" href="http://127.0.0.1:38090">
+        Cronmon
+      </a>
+    </div>
+    <div>
+                <a class="text-orange-500 hover:text-orange-600 text-center pr-2" href="http://127.0.0.1:38090/profile">
+            My account
+                      </a>
+          <a class="text-orange-500 hover:text-orange-600 text-center pr-2" href="http://127.0.0.1:38090/template">
+            Templates
+          </a>
+                    </div>
+  </div>
+
+      <div class="shrink text-right">
+      <form class="" method="POST" action="http://127.0.0.1:38090/logout">
+        <input type="hidden" name="_token" value="Upz4g6HHGLdpGbMeLRpgg4l9KLE7Xxj4FjUAt2OV" autocomplete="off">        <button class="text-orange-500 hover:text-orange-600">Log out</button>
+      </form>
+    </div>
+  </nav>
+
+        <div class="container mx-auto pt-8 mb-16">
+                                            <div class="bg-white shadow p-8 mb-4">
+
+    <div class="text-orange-600 font-light mb-8 bg-orange-50 -mx-8 -mt-8">
+    <h2 class="title text-orange-600 font-light text-2xl p-4 flex justify-between">
+        <span class="flex-1">My details</span>
+        <span class="flex-1 text-right">
+            <a class="button text-base" href="http://127.0.0.1:38090/profile/edit">Edit</a>
+        </span>
+    </h2>
+    </div>
+    <div class="flex mb-8">
+        <div class="flex-1">
+            <h4 class="title mb-2">Username</h4>
+            <p class="text-gray-500 text-lg font-light">
+                 alice
+            </p>
+        </div>
+        <div class="flex-1">
+            <h4 class="title mb-2">Email</h4>
+            <p class="text-gray-500 text-lg font-light">
+                                    alice@example.test
+                            </p>
+        </div>
+        <div class="flex-1">
+            <h4 class="title mb-2">Admin?</h4>
+            <p class="text-gray-500 text-lg font-light">
+                No
+            </p>
+        </div>
+        <div class="flex-1">
+            <h4 class="title mb-2">Silenced Alarms?</h4>
+            <p class="text-gray-500 text-lg font-light">
+                No
+            </p>
+        </div>
+    </div>
+
+        <div class="flex mb-8">
+        <div class="flex-1">
+            <h4 class="title mb-2">Api Key</h4>
+            <p class="text-gray-500 text-lg font-light">
+                                     <div wire:id="j6uwnJOmvGNV6nE0jCgl" wire:name="api-key-toggle">
+    <!--[if BLOCK]><![endif]-->        <span>cronmon-demo-api-key-0123456789abcdef0123456789abcdef0123456789abcdef</span>
+    <!--[if ENDBLOCK]><![endif]-->    <button type="button" wire:click="toggle" class="button text-base">Hide</button>
+</div>
+
+                            </p>
+        </div>
+    </div>
+    
+            </div>
+<div class="bg-white shadow p-8 mb-4">
+
+<div class="text-orange-600 font-light mb-8 bg-orange-50 -mx-8 -mt-8">
+    <h4 class="title text-orange-600 font-light text-2xl p-4 flex justify-between">
+            <span class="flex-1">My Teams</span>
+            <span class="flex-1 text-right">
+                <a class="button text-base" href="http://127.0.0.1:38090/team/create">Add new team</a>
+            </span>
+    </h4>
+</div>
+<div class="flex border-b-2 border-orange-500 p-4">
+    <span class="flex-1 font-semibold">Name</span>
+    <span class="flex-1 grow font-semibold">Members</span>
+</div>
+    <div class="flex p-4 mb-4">
+        <span class="flex-1">
+            <a class="text-orange-500" href="http://127.0.0.1:38090/team/1">
+                Ops team
+            </a>
+        </span>
+        <span class="flex-1 grow">
+                            alice,                             admin                    </span>
+    </div>
+</div>
+
+<div class="bg-white shadow p-8">
+
+<div class="text-orange-600 font-light mb-8 bg-orange-50 -mx-8 -mt-8">
+    <h4 class="title text-orange-600 font-light text-2xl p-4 flex justify-between">My Jobs</h4>
+</div>
+<div wire:key="lw-2191391994-0" wire:snapshot="{&quot;data&quot;:{&quot;source&quot;:&quot;user&quot;,&quot;subjectId&quot;:2,&quot;filter&quot;:&quot;&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;UYOFqS370KIu9wP8jSmF&quot;,&quot;name&quot;:&quot;job-list&quot;,&quot;path&quot;:&quot;profile&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;origin&quot;:&quot;http:\/\/127.0.0.1:38090&quot;,&quot;route&quot;:{&quot;uri&quot;:&quot;profile&quot;,&quot;domain&quot;:null},&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;0400a4701baebfeb3f4f5b4f31dd1a32c06eda8577eb92da2e3a4f54d338d54f&quot;}" wire:effects="[]" wire:id="UYOFqS370KIu9wP8jSmF" wire:name="job-list">
+<div class="mb-2 text-right">
+    <input placeholder="Filter..." wire:model.live.debounce.300ms="filter" class="w-full md:w-1/4 shadow appearance-none border focus:border-gray-500 rounded py-2 px-3 text-gray-600 leading-tight" type="text" name="filter" autofocus>
+</div>
+<div class="md:flex md:flex-row hidden justify-between p-4 hover:bg-gray-50 font-semibold border-b-2 border-orange-500">
+    <div class="flex-1 flex-col md:flex-row">
+        <div class="flex flex-col md:flex-row">
+            <div class="flex-initial text-center text-orange-800 pr-4 w-8">
+            </div>
+            <div class="flex-1 ">
+                Name
+            </div>
+            <div class="flex-1 text-orange-800">Schedule</div>
+            <div class="flex-1 text-orange-800">Last Run</div>
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->        </div>
+    </div>
+    <!--[if BLOCK]><![endif]-->        <div class="flex-1 text-orange-800">
+            URI
+        </div>
+    <!--[if ENDBLOCK]><![endif]--></div>
+<!--[if BLOCK]><![endif]-->        <div
+        wire:key="job-4"
+        class="flex flex-col md:flex-row justify-between p-4 mb-4 md:mb-0 shadow md:shadow-none hover:bg-gray-50"
+    >
+        <div class="flex-1 flex-col md:flex-row">
+            <div class="flex flex-col md:flex-row">
+                <div class="flex-initial text-left md:text-center mb-2 md:mb-0 text-orange-800 pr-4">
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]-->                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path class="heroicon-ui" d="M12.76 3.76a6 6 0 0 1 8.48 8.48l-8.53 8.54a1 1 0 0 1-1.42 0l-8.53-8.54a6 6 0 0 1 8.48-8.48l.76.75.76-.75zm7.07 7.07a4 4 0 1 0-5.66-5.66l-1.46 1.47a1 1 0 0 1-1.42 0L9.83 5.17a4 4 0 1 0-5.66 5.66L12 18.66l7.83-7.83z"/></svg>
+                        </span>
+                    <!--[if ENDBLOCK]><![endif]-->                </div>
+                <div class="flex-1 ">
+                    <a href="http://127.0.0.1:38090/job/4" class="text-orange-500 hover:text-orange-600">
+                        heartbeat
+                    </a>
+                </div>
+                <div class="flex-1 text-orange-800">Every  Hour</div>
+                <div class="flex-1 text-orange-800" title="03/12/2026 12:47">2 minutes ago</div>
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        </div>
+        <!--[if BLOCK]><![endif]-->            <div class="flex-1 text-orange-800">
+                http://127.0.0.1:38090/ping/4da04d76-353f-4360-b9f6-d9f88e7031e4
+            </div>
+        <!--[if ENDBLOCK]><![endif]-->    </div>
+        <div
+        wire:key="job-3"
+        class="flex flex-col md:flex-row justify-between p-4 mb-4 md:mb-0 shadow md:shadow-none hover:bg-gray-50"
+    >
+        <div class="flex-1 flex-col md:flex-row">
+            <div class="flex flex-col md:flex-row">
+                <div class="flex-initial text-left md:text-center mb-2 md:mb-0 text-orange-800 pr-4">
+                    <!--[if BLOCK]><![endif]-->                        <span title="Awol - silenced">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path class="heroicon-ui" d="M13 16v5a1 1 0 0 1-1 1H9l-3-6a2 2 0 0 1-2-2 2 2 0 0 1-2-2v-2c0-1.1.9-2 2-2 0-1.1.9-2 2-2h7.59l4-4H20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2.41l-4-4H13zm0-2h1.41l4 4H20V4h-1.59l-4 4H13v6zm-2 0V8H6v2H4v2h2v2h5zm0 2H8.24l2 4H11v-4z"/></svg>
+                        </span>
+                    <!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                </div>
+                <div class="flex-1 ">
+                    <a href="http://127.0.0.1:38090/job/3" class="text-orange-500 hover:text-orange-600">
+                        legacy-sync
+                    </a>
+                </div>
+                <div class="flex-1 text-orange-800">Every  Hour</div>
+                <div class="flex-1 text-orange-800" title="03/12/2026 09:48">3 hours ago</div>
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        </div>
+        <!--[if BLOCK]><![endif]-->            <div class="flex-1 text-orange-800">
+                http://127.0.0.1:38090/ping/87d34205-6326-4662-8e74-44351a188c4a
+            </div>
+        <!--[if ENDBLOCK]><![endif]-->    </div>
+        <div
+        wire:key="job-2"
+        class="flex flex-col md:flex-row justify-between p-4 mb-4 md:mb-0 shadow md:shadow-none hover:bg-gray-50"
+    >
+        <div class="flex-1 flex-col md:flex-row">
+            <div class="flex flex-col md:flex-row">
+                <div class="flex-initial text-left md:text-center mb-2 md:mb-0 text-orange-800 pr-4">
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]-->                        <span title="Awol - alerting">
+                            <svg class="animated infinite flip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path class="heroicon-ui" d="M13 16v5a1 1 0 0 1-1 1H9l-3-6a2 2 0 0 1-2-2 2 2 0 0 1-2-2v-2c0-1.1.9-2 2-2 0-1.1.9-2 2-2h7.59l4-4H20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2.41l-4-4H13zm0-2h1.41l4 4H20V4h-1.59l-4 4H13v6zm-2 0V8H6v2H4v2h2v2h5zm0 2H8.24l2 4H11v-4z"/></svg>
+                        </span>
+                    <!--[if ENDBLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                </div>
+                <div class="flex-1 ">
+                    <a href="http://127.0.0.1:38090/job/2" class="text-orange-500 hover:text-orange-600">
+                        report-mailer
+                    </a>
+                </div>
+                <div class="flex-1 text-orange-800">Every  Hour</div>
+                <div class="flex-1 text-orange-800" title="03/12/2026 10:48">2 hours ago</div>
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        </div>
+        <!--[if BLOCK]><![endif]-->            <div class="flex-1 text-orange-800">
+                http://127.0.0.1:38090/ping/ea4dc01d-9189-41ee-aac4-227369d01754
+            </div>
+        <!--[if ENDBLOCK]><![endif]-->    </div>
+<!--[if ENDBLOCK]><![endif]--></div>
+</div>
+        </div>
+
+    </div>
+
+    <!-- Livewire Scripts -->
+<script src="http://127.0.0.1:38090/livewire-9e86c7ec/livewire.js?id=eb714c1b"   data-csrf="Upz4g6HHGLdpGbMeLRpgg4l9KLE7Xxj4FjUAt2OV" data-module-url="http://127.0.0.1:38090/livewire-9e86c7ec" data-update-uri="http://127.0.0.1:38090/livewire-9e86c7ec/update" data-navigate-once="true"></script>
+</body>
+</html>

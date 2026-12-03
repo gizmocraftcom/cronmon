@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="nI1Q43Mm3P3pjZXMXbrhyl3rrDF1GbryQf94dppe">
+
+    <title>Cronmon</title>
+
+    <!-- Styles -->
+    <link rel="preload" as="style" href="http://127.0.0.1:38090/build/assets/app-Vxsk4FZo.css" /><link rel="modulepreload" as="script" href="http://127.0.0.1:38090/build/assets/app-BvRk9kiK.js" /><link rel="stylesheet" href="http://127.0.0.1:38090/build/assets/app-Vxsk4FZo.css" data-navigate-track="reload" /><script type="module" src="http://127.0.0.1:38090/build/assets/app-BvRk9kiK.js" data-navigate-track="reload"></script>
+    <link rel="shortcut icon" href="http://127.0.0.1:38090/favicon.ico">
+    <!-- Scripts -->
+    <script>
+        window.Laravel = {"csrfToken":"nI1Q43Mm3P3pjZXMXbrhyl3rrDF1GbryQf94dppe"}    </script>
+    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+<body class="bg-gray-50">
+    <div id="app">
+
+        <nav class="flex items-center justify-between flex-wrap border-b-2 border-orange-500 bg-gray-50 p-6 shadow">
+  <div class="md:flex md:grow md:items-center">
+    <div class="">
+      <a class="font-semibold pr-4 text-orange-600 hover:text-orange-600 text-xl tracking-tight" href="http://127.0.0.1:38090">
+        Cronmon
+      </a>
+    </div>
+    <div>
+                <a class="text-orange-500 hover:text-orange-600 text-center pr-2" href="http://127.0.0.1:38090/profile">
+            My account
+                      </a>
+          <a class="text-orange-500 hover:text-orange-600 text-center pr-2" href="http://127.0.0.1:38090/template">
+            Templates
+          </a>
+                    </div>
+  </div>
+
+      <div class="shrink text-right">
+      <form class="" method="POST" action="http://127.0.0.1:38090/logout">
+        <input type="hidden" name="_token" value="nI1Q43Mm3P3pjZXMXbrhyl3rrDF1GbryQf94dppe" autocomplete="off">        <button class="text-orange-500 hover:text-orange-600">Log out</button>
+      </form>
+    </div>
+  </nav>
+
+        <div class="container mx-auto pt-8 mb-16">
+                                <div class="bg-white shadow p-8 mb-4">
+    <div class="text-orange-600 font-light mb-8 bg-orange-50 -mx-8 -mt-8">
+        <h4 class="title text-orange-600 font-light text-2xl p-4 flex justify-between">
+            <span class="flex-1">Edit job heartbeat</span>
+            <form class="flex-1 text-right" method="POST" action="http://127.0.0.1:38090/job/4/destroy">
+                <input type="hidden" name="_token" value="nI1Q43Mm3P3pjZXMXbrhyl3rrDF1GbryQf94dppe" autocomplete="off">
+                <button class="button-danger text-base">Delete job</button>
+            </form>
+        </h4>
+    </div>
+    <form method="POST" action="http://127.0.0.1:38090/job/4/edit">
+        <input type="hidden" name="_token" value="nI1Q43Mm3P3pjZXMXbrhyl3rrDF1GbryQf94dppe" autocomplete="off">
+        <div class="mb-8">
+        </div>
+<div class="mb-8">
+        <label class="title">Friendly name</label>
+        <p class="mb-2">
+            <input class="input" type="text" name="name" value="heartbeat" placeholder="Just an easy way to identify the job" required>
+        </p>
+</div>
+<div class="mb-8">
+        <label class="title">Runs Every</label>
+        <div class="flex">
+                <input class="input" type="number" name="period" value="1" min="1" required>
+                <span class="inline-block relative w-64">
+                    <select name="period_units" class="block appearance-none w-full bg-white border border-gray-200 hover:border-gray-400 px-4 py-2 pr-8 rounded shadow leading-tight">
+                                                    <option value="minute" >
+                                Minutes
+                            </option>
+                                                    <option value="hour"  selected >
+                                Hours
+                            </option>
+                                                    <option value="day" >
+                                Days
+                            </option>
+                                                    <option value="week" >
+                                Weeks
+                            </option>
+                                            </select>
+                                      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-600">
+                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                  </div>
+                </span>
+        </div>
+        <div class="mt-2">
+            <label class="title"><span class="text-gray-500 font-black">OR</span> use a cron expression (this takes precedence over the above if set)</label>
+            <p class="mb-2">
+                <input class="input" type="text" name="cron_schedule" value="" placeholder="Eg, */15 * * * *">
+            </p>
+        </div>
+
+</div>
+<div class="mb-8">
+        <label class="title">
+            Grace Period
+        </label>
+            <div class="flex">
+                <input class="input" type="number" name="grace" value="5" min="1" required>
+                <span class="inline-block relative w-64">
+                    <select name="grace_units" class="block appearance-none w-full bg-white border border-gray-200 hover:border-gray-400 px-4 py-2 pr-8 rounded shadow leading-tight">
+                                                    <option value="minute"  selected >
+                                Minutes
+                            </option>
+                                                    <option value="hour" >
+                                Hours
+                            </option>
+                                                    <option value="day" >
+                                Days
+                            </option>
+                                                    <option value="week" >
+                                Weeks
+                            </option>
+                                            </select>
+                                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-600">
+                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                  </div>
+                </span>
+            </div>
+</div>
+<div class="mb-8">
+        <label class="title">Email address to alert (Leave blank to use your own. You can use a comma-seperated list if you want)</label>
+        <p class="mb-2">
+            <input class="input" type="text" name="email" value="" placeholder="alice@example.test">
+        </p>
+</div>
+<div class="mb-8">
+        <label class="title">Fallback email address to alert (this is used after 24hrs if the job is still alerting. Leave blank to ignore)</label>
+            <input class="input" type="text" name="fallback_email" value="">
+</div>
+<div class="mb-8">
+        <label class="title block">Team</label>
+            <span class="inline-block relative w-1/3">
+                <select name="team_id" class="block appearance-none w-full bg-white border border-gray-200 hover:border-gray-400 px-4 py-2 pr-8 rounded shadow leading-tight">
+                    <option value="-1">None</option>
+                                            <option value="1" >
+                            Ops team
+                        </option>
+                                    </select>
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-600">
+                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                  </div>
+            </span>
+</div>
+<div class="mb-8">
+        <label class="title">Notes</label>
+            <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-600 leading-tight" name="notes"></textarea>
+</div>
+<div class="mb-8">
+            <label class="title">
+                <input type="hidden" name="is_silenced" value="0">
+                <input type="checkbox" name="is_silenced" value="1" >
+                Alarm Silenced
+            </label>
+        <br />
+        <p class="mb-2">
+            <label class="title">
+                <input type="hidden" name="is_logging" value="0">
+                <input type="checkbox" name="is_logging" value="1"  checked >
+                Record Runs
+            </label>
+        </p>
+                        <label class="title">
+                    <input type="checkbox" name="regenerate_uuid" value="1">
+                    Generate new UUID/URI?
+                </label>
+        </div>
+        <hr />
+        <button class="button" type="submit">Update</button>
+        <a class="button bg-gray-50 hover:bg-gray-50 hover:text-gray-400" href="http://127.0.0.1:38090/job/4">Cancel</a>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- Livewire Scripts -->
+<script src="http://127.0.0.1:38090/livewire-9e86c7ec/livewire.js?id=eb714c1b"   data-csrf="nI1Q43Mm3P3pjZXMXbrhyl3rrDF1GbryQf94dppe" data-module-url="http://127.0.0.1:38090/livewire-9e86c7ec" data-update-uri="http://127.0.0.1:38090/livewire-9e86c7ec/update" data-navigate-once="true"></script>
+</body>
+</html>

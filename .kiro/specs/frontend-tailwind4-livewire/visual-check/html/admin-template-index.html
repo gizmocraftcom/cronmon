@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="2zJQE16S5WFVLwhRTvSZrbcGmF7ukymBhf3c1FOg">
+
+    <title>Cronmon</title>
+
+    <!-- Styles -->
+    <link rel="preload" as="style" href="http://127.0.0.1:38090/build/assets/app-Vxsk4FZo.css" /><link rel="modulepreload" as="script" href="http://127.0.0.1:38090/build/assets/app-BvRk9kiK.js" /><link rel="stylesheet" href="http://127.0.0.1:38090/build/assets/app-Vxsk4FZo.css" data-navigate-track="reload" /><script type="module" src="http://127.0.0.1:38090/build/assets/app-BvRk9kiK.js" data-navigate-track="reload"></script>
+    <link rel="shortcut icon" href="http://127.0.0.1:38090/favicon.ico">
+    <!-- Scripts -->
+    <script>
+        window.Laravel = {"csrfToken":"2zJQE16S5WFVLwhRTvSZrbcGmF7ukymBhf3c1FOg"}    </script>
+    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+<body class="bg-gray-50">
+    <div id="app">
+
+        <nav class="flex items-center justify-between flex-wrap border-b-2 border-orange-500 bg-gray-50 p-6 shadow">
+  <div class="md:flex md:grow md:items-center">
+    <div class="">
+      <a class="font-semibold pr-4 text-orange-600 hover:text-orange-600 text-xl tracking-tight" href="http://127.0.0.1:38090">
+        Cronmon
+      </a>
+    </div>
+    <div>
+                <a class="text-orange-500 hover:text-orange-600 text-center pr-2" href="http://127.0.0.1:38090/profile">
+            My account
+                      </a>
+          <a class="text-orange-500 hover:text-orange-600 text-center pr-2" href="http://127.0.0.1:38090/template">
+            Templates
+          </a>
+                      <a class="text-orange-500 hover:text-orange-600 pr-2" href="http://127.0.0.1:38090/admin/users">
+              Users
+            </a>
+            <a class="text-orange-500 hover:text-orange-600 pr-2" href="http://127.0.0.1:38090/admin/job">
+              Jobs
+            </a>
+            <a class="text-orange-500 hover:text-orange-600 pr-2" href="http://127.0.0.1:38090/admin/team">
+              Teams
+            </a>
+                    </div>
+  </div>
+
+      <div class="shrink text-right">
+      <form class="" method="POST" action="http://127.0.0.1:38090/logout">
+        <input type="hidden" name="_token" value="2zJQE16S5WFVLwhRTvSZrbcGmF7ukymBhf3c1FOg" autocomplete="off">        <button class="text-orange-500 hover:text-orange-600">Log out</button>
+      </form>
+    </div>
+  </nav>
+
+        <div class="container mx-auto pt-8 mb-16">
+                                
+<div id="templatestable">
+    <div wire:key="lw-893085729-0" wire:snapshot="{&quot;data&quot;:{&quot;filter&quot;:&quot;&quot;,&quot;teams&quot;:false},&quot;memo&quot;:{&quot;id&quot;:&quot;MFsvU9eVgdhnea1ano58&quot;,&quot;name&quot;:&quot;template-list&quot;,&quot;path&quot;:&quot;template&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;origin&quot;:&quot;http:\/\/127.0.0.1:38090&quot;,&quot;route&quot;:{&quot;uri&quot;:&quot;template&quot;,&quot;domain&quot;:null},&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;6d0670e10bf62555e1957effd77f2cbc15691848b84d10da8dc7f8ddec6471aa&quot;}" wire:effects="[]" wire:id="MFsvU9eVgdhnea1ano58" wire:name="template-list">
+    <div class="flex justify-between mb-8">
+        <ul class="flex items-start" style="list-style-type: none; padding-left: 0">
+            <li class="mr-8  border-b-2 border-orange-500 ">
+                <a class="text-orange-500 hover:text-orange-600 text-xl" wire:click.prevent="$set('teams', false)">
+                    Your templates
+                </a>
+            </li>
+            <li class="mr-8 ">
+                <a class="text-orange-500 hover:text-orange-600 text-xl" wire:click.prevent="$set('teams', true)">
+                    Team templates
+                </a>
+            </li>
+        </ul>
+        <ul style="list-style-type: none;">
+            <li>
+                <a class="button" href="http://127.0.0.1:38090/template/create">
+                    Add new template
+                </a>
+            <li>
+        </ul>
+    </div>
+
+    <div class="mb-2 text-right">
+        <input placeholder="Filter..." wire:model.live="filter" class="w-full md:w-1/4 shadow appearance-none border focus:border-gray-500 rounded py-2 px-3 text-gray-600 leading-tight" type="text" autofocus>
+    </div>
+
+    <div class="md:flex md:flex-row hidden justify-between p-4 hover:bg-gray-50 font-semibold border-b-2 border-orange-500">
+        <div class="flex-1 flex-col md:flex-row">
+            <div class="flex flex-col md:flex-row">
+                <div class="flex-initial text-center text-orange-800 pr-4 w-8">
+                </div>
+                <div class="flex-1 ">
+                    Name
+                </div>
+                <div class="flex-1 text-orange-800">Schedule</div>
+                <!--[if BLOCK]><![endif]-->                <div class="flex-1 text-orange-800">
+                    Owner
+                </div>
+                <div class="flex-1 text-orange-800">
+                    Team
+                </div>
+                <!--[if ENDBLOCK]><![endif]-->            </div>
+        </div>
+        <div class="flex-1 text-orange-800">
+            POST URI
+        </div>
+    </div>
+
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div></div>
+
+        </div>
+
+    </div>
+
+    <!-- Livewire Scripts -->
+<script src="http://127.0.0.1:38090/livewire-9e86c7ec/livewire.js?id=eb714c1b"   data-csrf="2zJQE16S5WFVLwhRTvSZrbcGmF7ukymBhf3c1FOg" data-module-url="http://127.0.0.1:38090/livewire-9e86c7ec" data-update-uri="http://127.0.0.1:38090/livewire-9e86c7ec/update" data-navigate-once="true"></script>
+</body>
+</html>

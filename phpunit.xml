@@ -9,13 +9,6 @@
     <testsuites>
         <testsuite name="Application Test Suite">
              <directory suffix="Test.php">./tests</directory>
-             <!--
-                 tests/BrowserKit is excluded: these tests target the old Bulma UI,
-                 were already failing before the PHP 8.5 upgrade, and need a rewrite.
-             -->
-             <exclude>./tests/BrowserKit</exclude>
-             <exclude>./tests/Browser</exclude>
-             <exclude>./tests/BrowserKitTest.php</exclude>
         </testsuite>
     </testsuites>
     <source>

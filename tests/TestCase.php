@@ -17,6 +17,13 @@ abstract class TestCase extends \Illuminate\Foundation\Testing\TestCase
      */
     protected $baseUrl = 'http://localhost';
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+    }
+
     public $jobData = [
             'name' => 'hellothere',
             'grace' => 5,

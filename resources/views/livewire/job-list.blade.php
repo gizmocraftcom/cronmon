@@ -1,29 +1,29 @@
 <div>
 <div class="mb-2 text-right">
-    <input placeholder="Filter..." wire:model.live.debounce.300ms="filter" class="w-full md:w-1/4 shadow appearance-none border focus:border-grey-dark rounded py-2 px-3 text-grey-darker leading-tight" type="text" name="filter" autofocus>
+    <input placeholder="Filter..." wire:model.live.debounce.300ms="filter" class="w-full md:w-1/4 shadow appearance-none border focus:border-gray-500 rounded py-2 px-3 text-gray-600 leading-tight" type="text" name="filter" autofocus>
 </div>
-<div class="md:flex md:flex-row hidden justify-between p-4 hover:bg-grey-lightest font-semibold border-b-2 border-orange">
+<div class="md:flex md:flex-row hidden justify-between p-4 hover:bg-gray-50 font-semibold border-b-2 border-orange-500">
     <div class="flex-1 flex-col md:flex-row">
         <div class="flex flex-col md:flex-row">
-            <div class="flex-initial text-center text-orange-darker pr-4 w-8">
+            <div class="flex-initial text-center text-orange-800 pr-4 w-8">
             </div>
             <div class="flex-1 ">
                 Name
             </div>
-            <div class="flex-1 text-orange-darker">Schedule</div>
-            <div class="flex-1 text-orange-darker">Last Run</div>
+            <div class="flex-1 text-orange-800">Schedule</div>
+            <div class="flex-1 text-orange-800">Last Run</div>
             @if ($admin)
-                <div class="flex-1 text-orange-darker">
+                <div class="flex-1 text-orange-800">
                     Owner
                 </div>
-                <div class="flex-1 text-orange-darker">
+                <div class="flex-1 text-orange-800">
                     Team
                 </div>
             @endif
         </div>
     </div>
     @if (! $admin)
-        <div class="flex-1 align-left text-orange-darker">
+        <div class="flex-1 text-orange-800">
             URI
         </div>
     @endif
@@ -32,11 +32,11 @@
     @php($row = $job->toArray())
     <div
         wire:key="job-{{ $job->id }}"
-        class="flex flex-col md:flex-row justify-between p-4 mb-4 md:mb-0 shadow md:shadow-none hover:bg-grey-lightest"
+        class="flex flex-col md:flex-row justify-between p-4 mb-4 md:mb-0 shadow md:shadow-none hover:bg-gray-50"
     >
         <div class="flex-1 flex-col md:flex-row">
             <div class="flex flex-col md:flex-row">
-                <div class="flex-initial text-left md:text-center mb-2 md:mb-0 text-orange-darker pr-4">
+                <div class="flex-initial text-left md:text-center mb-2 md:mb-0 text-orange-800 pr-4">
                     @if ($row['is_awol'] && $row['is_silenced'])
                         <span title="Awol - silenced">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path class="heroicon-ui" d="M13 16v5a1 1 0 0 1-1 1H9l-3-6a2 2 0 0 1-2-2 2 2 0 0 1-2-2v-2c0-1.1.9-2 2-2 0-1.1.9-2 2-2h7.59l4-4H20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2.41l-4-4H13zm0-2h1.41l4 4H20V4h-1.59l-4 4H13v6zm-2 0V8H6v2H4v2h2v2h5zm0 2H8.24l2 4H11v-4z"/></svg>
@@ -54,26 +54,26 @@
                     @endif
                 </div>
                 <div class="flex-1 ">
-                    <a href="{{ $row['show_url'] }}" class="text-orange hover:text-orange-dark">
+                    <a href="{{ $row['show_url'] }}" class="text-orange-500 hover:text-orange-600">
                         {{ $row['name'] }}
                     </a>
                 </div>
-                <div class="flex-1 text-orange-darker">{{ $row['schedule'] }}</div>
-                <div class="flex-1 text-orange-darker" title="{{ $row['last_run'] }}">{{ $row['last_run_diff'] }}</div>
+                <div class="flex-1 text-orange-800">{{ $row['schedule'] }}</div>
+                <div class="flex-1 text-orange-800" title="{{ $row['last_run'] }}">{{ $row['last_run_diff'] }}</div>
                 @if ($admin)
-                    <div class="flex-1 text-orange-darker">
-                        <a class="text-orange" href="{{ $row['user_url'] }}">
+                    <div class="flex-1 text-orange-800">
+                        <a class="text-orange-500" href="{{ $row['user_url'] }}">
                             {{ $row['username'] }}
                         </a>
                     </div>
-                    <div class="flex-1 text-orange-darker">
+                    <div class="flex-1 text-orange-800">
                         {{ $row['teamname'] }}
                     </div>
                 @endif
             </div>
         </div>
         @if (! $admin)
-            <div class="flex-1 align-left text-orange-darker">
+            <div class="flex-1 text-orange-800">
                 {{ $row['uri'] }}
             </div>
         @endif

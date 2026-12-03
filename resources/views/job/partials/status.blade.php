@@ -1,4 +1,4 @@
-<span class="icon is-small">
+<span class="inline-block w-4 h-4">
     @if ($job->isAwol())
         @if ($job->is_silenced)
             <i class="fa fa-bell-o" title="Awol - silenced"></i>

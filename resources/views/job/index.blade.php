@@ -1,20 +1,20 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="tabs">
-      <ul>
-        <li class="is-active" id="yourjobstab">
-            <a id="yourjobs"><h3 class="title is-3">
+    <div class="flex justify-between mb-2">
+      <ul class="list-none p-0 flex">
+        <li class="mr-1 border-b-2 border-orange-300" id="yourjobstab">
+            <a id="yourjobs"><h3 class="title text-xl">
                 Your jobs
             </h3></a>
         </li>
-        <li id="teamjobstab">
-            <a id="teamjobs"><h3 class="title is-3">Team jobs</h3></a>
+        <li class="border-b-2 border-transparent" id="teamjobstab">
+            <a id="teamjobs"><h3 class="title text-xl">Team jobs</h3></a>
         </li>
        </ul>
-       <ul class="is-right">
+       <ul class="list-none p-0">
         <li>
-            <a class="button is-pulled-right" href="{{ route('job.create') }}">
+            <a class="button" href="{{ route('job.create') }}">
                 Add new job
             </a>
         <li>

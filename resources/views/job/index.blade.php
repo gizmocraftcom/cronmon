@@ -21,11 +21,11 @@
       </ul>
     </div>
     <div id="yourjobstable">
-        @include('job.partials.index')
+        @include('job.partials.index', ['source' => 'mine'])
     </div>
     @if (Auth::user()->getTeamJobs()->count() > 0)
         <div id="teamjobstable" style="display:none">
-            @include('job.partials.index', ['jobs' => Auth::user()->getTeamJobs()])
+            @include('job.partials.index', ['source' => 'team-jobs'])
         </div>
     @endif
 @endsection

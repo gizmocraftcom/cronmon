@@ -10,10 +10,6 @@
             </span>
         </h4>
     </div>
-    <job-tabs
-      :userjobs='@json(Auth::user()->getAvailableJobs())'
-      :teamjobs='@json(Auth::user()->getTeamJobs())'
-    >
-    </job-tabs>
+    @livewire('job-tabs')
 </div>
 @endsection

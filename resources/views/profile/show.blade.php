@@ -32,6 +32,6 @@
 <div class="text-orange-dark font-light mb-8 bg-orange-lightest -mx-8 -mt-8">
     <h4 class="title text-orange-dark font-light text-2xl p-4 flex justify-between">My Jobs</h4>
 </div>
-@include('job.partials.index', ['jobs' => $user->getAvailableJobs()])
+@include('job.partials.index', ['source' => 'user', 'subjectId' => $user->id])
 </div>
 @endsection

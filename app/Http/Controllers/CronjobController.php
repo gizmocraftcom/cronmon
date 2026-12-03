@@ -20,9 +20,7 @@ class CronjobController extends Controller
 
     public function index()
     {
-        $jobs = Cronjob::orderBy('name')->with('user', 'team')->get();
-
-        return view('job.admin.index', compact('jobs'));
+        return view('job.admin.index');
     }
 
     public function create()

@@ -44,6 +44,6 @@
             <span class="flex-1">Team Jobs</span>
         </h4>
     </div>
-    @include('job.partials.index', ['jobs' => $team->jobs])
+    @include('job.partials.index', ['source' => 'team', 'subjectId' => $team->id])
 </div>
 @endsection

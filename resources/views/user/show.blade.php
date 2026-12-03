@@ -19,7 +19,7 @@
             <span class="flex-1">Jobs</span>
         </h4>
     </div>
-    @include('job.partials.index', ['jobs' => $user->getAvailableJobs()])
+    @include('job.partials.index', ['source' => 'user', 'subjectId' => $user->id])
 </div>
 
 @endsection

@@ -7,6 +7,6 @@
             <span class="flex-1">All jobs</span>
         </h4>
     </div>
-    <job-list :jobs='@json($jobs)' :admin="true"></job-list>
+    @livewire('job-list', ['source' => 'all'])
 </div>
 @endsection

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Models\Team;
 use App\Models\Template;
@@ -15,7 +16,7 @@ class TemplateTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function users_can_make_a_template_to_use_when_automatically_creating_a_job_via_an_api_call()
     {
         $this->withoutExceptionHandling();
@@ -50,7 +51,7 @@ class TemplateTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function users_can_edit_their_own_templates()
     {
         $this->withoutExceptionHandling();
@@ -85,7 +86,7 @@ class TemplateTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function users_cant_edit_other_peoples_templates()
     {
         $user = User::factory()->create();
@@ -109,7 +110,7 @@ class TemplateTest extends TestCase
         $response->assertForbidden();
     }
 
-    /** @test */
+    #[Test]
     public function we_can_create_a_new_job_based_on_a_template()
     {
         $template = Template::factory()->create();

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Models\Team;
 use App\Models\User;
@@ -16,7 +17,7 @@ class CronjobApiCrudTest extends TestCase
     use RefreshDatabase;
     use UsesGuzzler;
 
-    /** @test */
+    #[Test]
     public function we_can_create_a_new_cronjob_entry_via_an_api_call()
     {
         $this->withoutExceptionHandling();
@@ -35,7 +36,7 @@ class CronjobApiCrudTest extends TestCase
         $this->assertEquals('* * * * *', $job->cron_schedule);
     }
 
-    /** @test */
+    #[Test]
     public function we_can_update_an_existing_cronjob_entry_via_an_api_call()
     {
         $this->withoutExceptionHandling();
@@ -55,7 +56,7 @@ class CronjobApiCrudTest extends TestCase
         $this->assertEquals('* * * * *', $job->cron_schedule);
     }
 
-    /** @test */
+    #[Test]
     public function the_api_call_can_optionally_include_the_grace_team_and_period()
     {
         // $this->withoutExceptionHandling();
@@ -87,7 +88,7 @@ class CronjobApiCrudTest extends TestCase
         $this->assertEquals('hour', $job->period_units);
     }
 
-    /** @test */
+    #[Test]
     public function we_must_pass_either_a_schedule_or_period()
     {
         // $this->withoutExceptionHandling();
@@ -124,7 +125,7 @@ class CronjobApiCrudTest extends TestCase
         $response->assertJsonMissingValidationErrors();
     }
 
-    /** @test */
+    #[Test]
     public function data_passed_in_the_request_must_be_valid()
     {
         // $this->withoutExceptionHandling();
@@ -147,7 +148,7 @@ class CronjobApiCrudTest extends TestCase
         $response->assertJsonValidationErrors(['schedule', 'team', 'grace', 'grace_units', 'period', 'period_units']);
     }
 
-    /** @test */
+    #[Test]
     public function we_cannot_add_a_job_to_a_team_we_are_not_part_of()
     {
         // $this->withoutExceptionHandling();
@@ -167,7 +168,7 @@ class CronjobApiCrudTest extends TestCase
         $this->assertNull($job->team_id);
     }
 
-    /** @test */
+    #[Test]
     public function there_is_an_artisan_command_to_populate_the_cronjob_entries()
     {
         $client = $this->guzzler->getClient();
@@ -178,10 +179,11 @@ class CronjobApiCrudTest extends TestCase
 
         $this->artisan('cronmon:discover http://example.com/ hello')
             ->expectsOutput('"Cronmon cronmon:checkjobs" Success')
-            ->expectsOutput('"Cronmon cronmon:truncatepings" Success');
+            ->expectsOutput('"Cronmon cronmon:truncatepings" Success')
+            ->assertExitCode(0);
     }
 
-    /** @test */
+    #[Test]
     public function we_can_get_the_details_of_a_job_via_http()
     {
         $user = User::factory()->create();

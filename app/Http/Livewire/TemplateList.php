@@ -24,7 +24,7 @@ class TemplateList extends Component
                     ->with(['user', 'team'])
                     ->where('name', 'like', "%{$this->filter}%");
         if ($this->teams) {
-            $teamIds = auth()->user()->teams()->get()->pluck('id')->values()->toArray();
+            $teamIds = auth()->user()->teams()->pluck('teams.id')->values()->toArray();
             $query = $query->whereIn('team_id', $teamIds);
         }
 

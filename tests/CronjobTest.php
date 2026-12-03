@@ -4,6 +4,7 @@
 
 namespace Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Notifications\JobHasGoneAwol;
 use App\Models\Ping;
@@ -61,7 +62,7 @@ class CronjobTest extends TestCase
         $this->assertTrue($result);
     }
 
-    /** @test */
+    #[Test]
     public function a_job_with_a_cron_schedule_uses_that_in_priority_over_manual_settings()
     {
         $user = User::factory()->create();
@@ -205,7 +206,7 @@ class CronjobTest extends TestCase
         Notification::assertNotSentTo(
             new AnonymousNotifiable(),
             JobHasGoneAwol::class,
-            function ($notification, $channels, $notifiable) use ($job) {
+            function ($notification, $channels, $notifiable) {
                 return $notifiable->routes['mail'] == 'fallback@example.com';
             }
         );

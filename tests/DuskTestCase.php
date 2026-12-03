@@ -4,6 +4,7 @@ namespace Tests;
 
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
+use PHPUnit\Framework\Attributes\BeforeClass;
 use Laravel\Dusk\TestCase as BaseTestCase;
 
 abstract class DuskTestCase extends BaseTestCase
@@ -13,9 +14,9 @@ abstract class DuskTestCase extends BaseTestCase
     /**
      * Prepare for Dusk test execution.
      *
-     * @beforeClass
      * @return void
      */
+    #[BeforeClass]
     public static function prepare()
     {
         static::startChromeDriver();

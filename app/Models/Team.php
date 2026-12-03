@@ -3,20 +3,29 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
 
 class Team extends Model
 {
+    /** @use HasFactory<\Database\Factories\TeamFactory> */
     use HasFactory;
 
     protected $fillable = ['name'];
 
-    public function members()
+    /**
+     * @return BelongsToMany<User, $this>
+     */
+    public function members(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
     }
 
-    public function jobs()
+    /**
+     * @return HasMany<Cronjob, $this>
+     */
+    public function jobs(): HasMany
     {
         return $this->hasMany(Cronjob::class);
     }
@@ -32,7 +41,9 @@ class Team extends Model
             return false;
         }
 
-        return $this->members()->attach($userId);
+        $this->members()->attach($userId);
+
+        return null;
     }
 
     protected function isAlreadyAMember($userId)
@@ -43,6 +54,6 @@ class Team extends Model
     public function delete()
     {
         $this->jobs->each->update(['team_id' => null]);
-        parent::delete();
+        return parent::delete();
     }
 }

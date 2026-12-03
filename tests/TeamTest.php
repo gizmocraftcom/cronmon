@@ -4,6 +4,7 @@
 
 namespace Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Models\Team;
 use App\Models\User;
@@ -38,7 +39,7 @@ class TeamTest extends TestCase
         $this->assertEquals(1, $team->members->count());
     }
 
-    /** @test */
+    #[Test]
     public function deleting_a_team_removes_all_members()
     {
         $user1 = User::factory()->create();
@@ -53,7 +54,7 @@ class TeamTest extends TestCase
         $this->assertCount(0, $user1->fresh()->teams);
     }
 
-    /** @test */
+    #[Test]
     public function deleting_a_team_sets_any_jobs_which_were_associated_with_it_to_have_a_null_team_id()
     {
         $user1 = User::factory()->create();
@@ -68,7 +69,7 @@ class TeamTest extends TestCase
         $this->assertNull($job->fresh()->team_id);
     }
 
-    /** @test */
+    #[Test]
     public function a_member_of_a_team_can_delete_the_team()
     {
         $team = Team::factory()->create();
@@ -82,7 +83,7 @@ class TeamTest extends TestCase
         $this->assertDatabaseMissing('teams', ['id' => $team->id]);
     }
 
-    /** @test */
+    #[Test]
     public function a_user_cant_delete_a_team_they_are_not_a_member_of()
     {
         $team = Team::factory()->create();
@@ -94,7 +95,7 @@ class TeamTest extends TestCase
         $this->assertDatabaseHas('teams', ['id' => $team->id]);
     }
 
-    /** @test */
+    #[Test]
     public function an_admin_can_delete_any_team()
     {
         $team = Team::factory()->create();

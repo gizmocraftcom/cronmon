@@ -29,8 +29,8 @@ class CronjobController extends Controller
             'team' => 'nullable|string|exists:teams,name',
             'grace' => 'nullable|numeric',
             'grace_units' => 'nullable|in:minute,hour,day,week',
-            'period' => 'required_without:schedule|numeric',
-            'period_units' => 'required_without:schedule|in:minute,hour,day,week',
+            'period' => 'nullable|required_without:schedule|numeric',
+            'period_units' => 'nullable|required_without:schedule|in:minute,hour,day,week',
         ]);
 
         $user = User::where('api_key', '=', $request->api_key)->firstOrFail();

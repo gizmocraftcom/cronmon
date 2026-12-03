@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Models\User;
 use Carbon\Carbon;
@@ -52,7 +53,7 @@ class PingPreservationTest extends TestCase
         return ['["x"]', '{"a":"x"}', '[]', '{}', 'null', '123', 'true'];
     }
 
-    /** @test */
+    #[Test]
     public function ping_without_data_updates_last_run_and_stores_null()
     {
         $job = $this->job(true);
@@ -66,7 +67,7 @@ class PingPreservationTest extends TestCase
         $this->assertNull($job->pings()->first()->data);
     }
 
-    /** @test */
+    #[Test]
     public function random_string_data_is_stored_unchanged_via_get_and_post()
     {
         mt_srand(self::SEED);
@@ -86,7 +87,7 @@ class PingPreservationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function json_looking_strings_are_not_reencoded()
     {
         foreach ($this->jsonLookingStrings() as $input) {
@@ -98,7 +99,7 @@ class PingPreservationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function logging_and_data_type_combinations_log_only_when_logging_enabled()
     {
         mt_srand(self::SEED);
@@ -129,7 +130,7 @@ class PingPreservationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function logging_disabled_creates_no_ping_for_array_and_string_data()
     {
         $job = $this->job(false);
@@ -145,7 +146,7 @@ class PingPreservationTest extends TestCase
         $this->assertSame(0, $job->pings()->count());
     }
 
-    /** @test */
+    #[Test]
     public function unknown_uuids_return_404_json()
     {
         mt_srand(self::SEED);
@@ -164,7 +165,7 @@ class PingPreservationTest extends TestCase
             ->assertExactJson(['errors' => 'Job not found', 'status' => 404]);
     }
 
-    /** @test */
+    #[Test]
     public function direct_ping_calls_with_no_argument_null_or_string()
     {
         $job = $this->job(true);
@@ -190,7 +191,7 @@ class PingPreservationTest extends TestCase
         $this->assertSame($strings, array_slice($stored, 3));
     }
 
-    /** @test */
+    #[Test]
     public function direct_ping_with_logging_disabled_creates_no_ping()
     {
         $job = $this->job(false);

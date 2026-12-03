@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Dusk\DuskServiceProvider;
 use Validator;
@@ -32,8 +33,8 @@ class AppServiceProvider extends ServiceProvider
         });
         // fix for laravel 5.4 using multibyte strings which breaks on older mysql/mariadb
         Schema::defaultStringLength(191);
-        if (env('FORCE_HTTPS', false)) { // Default value should be false for local server
-            URL::forceSchema('https');
+        if (config('app.force_https')) { // Default value should be false for local server
+            URL::forceScheme('https');
         }
     }
 

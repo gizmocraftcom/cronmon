@@ -6,6 +6,9 @@ use App\Models\Cronjob;
 use App\Models\CronUuid;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<Cronjob>
+ */
 class CronjobFactory extends Factory
 {
     /**
@@ -23,7 +26,6 @@ class CronjobFactory extends Factory
     public function definition()
     {
         return [
-            'email' => $this->faker->unique()->safeEmail,
             'name' => $this->faker->word(),
             'grace' => 5,
             'grace_units' => 'minute',

@@ -214,4 +214,26 @@ class UserTest extends TestCase
         $this->assertFalse((bool) $user->is_admin);
         $this->assertNull($user->api_key);
     }
+
+    #[Test]
+    public function password_reset_tokens_are_not_written_to_the_log(): void
+    {
+        Notification::fake();
+        $log = \Illuminate\Support\Facades\Log::spy();
+        $user = User::factory()->create(['email' => 'reset@example.test']);
+
+        $user->sendResetLink();
+
+        $token = null;
+        Notification::assertSentTo($user, ResetPasswordNotification::class, function ($notification) use (&$token) {
+            $token = $notification->token;
+
+            return true;
+        });
+        $this->assertNotEmpty($token);
+        $log->shouldHaveReceived('info')
+            ->with('Sent a password reset link to reset@example.test')
+            ->once();
+        $log->shouldNotHaveReceived('info', [\Mockery::on(fn ($message) => str_contains((string) $message, (string) $token))]);
+    }
 }

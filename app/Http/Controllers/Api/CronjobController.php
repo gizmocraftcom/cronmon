@@ -24,7 +24,7 @@ class CronjobController extends Controller
     {
         $request->validate([
             'api_key' => 'required',
-            'schedule' => ['required_without_all:period,period_units', new ValidCronExpression],
+            'schedule' => ['nullable', 'required_without_all:period,period_units', 'string', new ValidCronExpression],
             'name' => 'required',
             'team' => 'nullable|string|exists:teams,name',
             'grace' => 'nullable|numeric',

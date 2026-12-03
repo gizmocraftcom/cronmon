@@ -112,7 +112,15 @@ class CronjobApiCrudTest extends TestCase
                 'period_units' => 'hour',
             ]);
 
+        $response->assertOk();
         $response->assertJsonMissingValidationErrors();
+        $this->assertDatabaseHas('cronjobs', [
+            'user_id' => $user->id,
+            'name' => 'my amazing task',
+            'cron_schedule' => null,
+            'period' => 1,
+            'period_units' => 'hour',
+        ]);
 
         $response = $this->postJson(route('api.cronjob.update'), [
                 'api_key' => 'hello',
@@ -122,7 +130,23 @@ class CronjobApiCrudTest extends TestCase
                 'period_units' => '',
             ]);
 
+        $response->assertOk();
         $response->assertJsonMissingValidationErrors();
+        $this->assertDatabaseHas('cronjobs', ['name' => 'my amazing task', 'cron_schedule' => '1 * * * *']);
+    }
+
+    #[Test]
+    public function a_non_string_schedule_is_a_validation_error_not_a_server_error()
+    {
+        User::factory()->create(['api_key' => 'hello']);
+
+        $this->postJson(route('api.cronjob.update'), [
+            'api_key' => 'hello',
+            'schedule' => ['1 * * * *'],
+            'name' => 'my amazing task',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['schedule']);
+
+        $this->assertDatabaseMissing('cronjobs', ['name' => 'my amazing task']);
     }
 
     #[Test]

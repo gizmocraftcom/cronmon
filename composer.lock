@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62b1c783d76d169b384c02ec08850f75",
+    "content-hash": "00db9cb15456ed45bde208908a187e43",
     "packages": [
         {
             "name": "brick/math",
@@ -6693,97 +6693,6 @@
         }
     ],
     "packages-dev": [
-        {
-            "name": "blastcloud/chassis",
-            "version": "1.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/blastcloud/chassis.git",
-                "reference": "f971a6fef9e6c307828bbe09bd4344e5e7133031"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/blastcloud/chassis/zipball/f971a6fef9e6c307828bbe09bd4344e5e7133031",
-                "reference": "f971a6fef9e6c307828bbe09bd4344e5e7133031",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "php": ">=8.1",
-                "phpunit/phpunit": ">=9.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Tests\\": "tests",
-                    "BlastCloud\\Chassis\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Adam Kelso",
-                    "email": "kelso.adam@gmail.com"
-                }
-            ],
-            "description": "A framework for building declarative HTTP client test libraries",
-            "support": {
-                "issues": "https://github.com/blastcloud/chassis/issues",
-                "source": "https://github.com/blastcloud/chassis/tree/1.2.0"
-            },
-            "time": "2025-07-06T01:22:48+00:00",
-            "published-time": "2025-07-06T01:25:36+00:00"
-        },
-        {
-            "name": "blastcloud/guzzler",
-            "version": "2.3.0",
-            "dist": {
-                "type": "path",
-                "url": "packages/guzzler",
-                "reference": "fbcb4dcacc13af9a8b56cd85f253a8574091d22a"
-            },
-            "require": {
-                "blastcloud/chassis": "^1.2.0",
-                "ext-json": "*",
-                "guzzlehttp/guzzle": "^7.4.3 || ^8.0",
-                "php": ">=8.1",
-                "phpunit/phpunit": ">=9.0.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "BlastCloud\\Guzzler\\": "src"
-                },
-                "files": [
-                    "src/Helpers/macros.php"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Adam Kelso",
-                    "email": "kelso.adam@gmail.com",
-                    "role": "lead"
-                }
-            ],
-            "description": "Supercharge your app or SDK with a testing library specifically for Guzzle. (Cronmon local patch: allows guzzlehttp/guzzle ^8.0)",
-            "keywords": [
-                "guzzle",
-                "mock",
-                "php",
-                "phpunit",
-                "testing"
-            ],
-            "transport-options": {
-                "symlink": false,
-                "relative": true
-            }
-        },
         {
             "name": "fakerphp/faker",
             "version": "v1.24.1",

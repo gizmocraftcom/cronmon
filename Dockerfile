@@ -79,8 +79,6 @@ RUN mkdir -p database/seeders database/factories
 
 COPY composer.* ./
 
-#- local path repositories referenced by composer.json (e.g. packages/guzzler)
-COPY packages ./packages
 
 RUN composer install \
     --no-interaction \

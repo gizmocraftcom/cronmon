@@ -204,6 +204,8 @@ The parameters you can set are :
 
 You must pass a name and your API key and either a schedule _or_ the period & period_units.
 
+If a job with that name exists that you are allowed to edit (your own job, a job of one of your teams, or any job if you are an admin), it is updated. Your own job wins over a team job with the same name. Otherwise a new job is created for you, so a job you are not allowed to edit is never changed.
+
 ## Creating a job via a templete and API call
 
 In the main UI you can create a template and fill in the options you want.  It will then show you a URL that you can make a POST

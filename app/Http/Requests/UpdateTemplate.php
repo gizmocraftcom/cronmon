@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Template;
+use App\Rules\AssignableTeam;
 use App\Rules\ValidCronExpression;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -15,7 +17,10 @@ class UpdateTemplate extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        // Checked before validation, so other users get a 403 rather than validation errors.
+        $template = $this->route('template');
+
+        return $template instanceof Template && $this->user()->can('update', $template);
     }
 
     /**
@@ -26,6 +31,8 @@ class UpdateTemplate extends FormRequest
     public function rules()
     {
         $request = $this;
+        $template = $this->route('template');
+        $currentTeamId = $template instanceof Template ? $template->team_id : Template::find($template)?->team_id;
 
         return [
             'name' => [
@@ -40,7 +47,7 @@ class UpdateTemplate extends FormRequest
             'grace' => 'required|min:1',
             'grace_units' => 'required|in:minute,day,hour,week',
             'cron_schedule' => ['nullable', new ValidCronExpression],
-            'team_id' => 'nullable|integer',
+            'team_id' => ['nullable', new AssignableTeam($this->user(), $currentTeamId)],
             'email' => 'nullable|email',
         ];
     }

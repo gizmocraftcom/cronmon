@@ -51,7 +51,12 @@ class TemplateController extends Controller
     {
         $this->authorize('update', $template);
 
-        $template->update($request->validated());
+        $data = $request->validated();
+        // The form's "None" option posts -1.
+        if (array_key_exists('team_id', $data) && (int) $data['team_id'] === -1) {
+            $data['team_id'] = null;
+        }
+        $template->update($data);
         $template->updateSlug();
 
         return redirect(route('template.index'));

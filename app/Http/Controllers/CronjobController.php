@@ -32,7 +32,8 @@ class CronjobController extends Controller
 
     public function store(StoreCronjob $request)
     {
-        $request->user()->addNewJob($request->all());
+        // Only validated form fields; the owner is always the current user.
+        $request->user()->addNewJob($request->safe()->except(['user_id']));
 
         return redirect()->route('home');
     }
@@ -50,7 +51,15 @@ class CronjobController extends Controller
     {
         $job = Cronjob::findOrFail($id);
         $this->authorize('edit-job', $job);
-        $job->updateFromForm($request->all());
+        $data = $request->safe()->except(['user_id', 'regenerate_uuid']);
+        // Only admins can hand a job to another user (the owner select is admin-only).
+        if ($request->user()->is_admin && $request->has('user_id')) {
+            $data['user_id'] = (int) $request->validated('user_id');
+        }
+        if ($request->boolean('regenerate_uuid')) {
+            $data['regenerate_uuid'] = true;
+        }
+        $job->updateFromForm($data);
 
         return redirect()->route('home');
     }

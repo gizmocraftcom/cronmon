@@ -11,6 +11,7 @@
 <div class="mb-8">
     @if (Auth::user()->is_admin)
         <label class="title">
+            <input type="hidden" name="is_admin" value="0">
             <input class="checkbox" type="checkbox" value="1" name="is_admin" @if ($user->is_admin) checked @endif>
             Admin user?
         </label>

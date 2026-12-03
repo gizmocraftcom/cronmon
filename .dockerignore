@@ -5,3 +5,31 @@ npm-debug
 Dockerfile
 stack.yml
 public/build
+
+# Local secrets: the image symlinks .env to the Docker secret at runtime.
+# Tracked test env files (.env.github etc.) stay, CI copies them inside the image.
+.env
+
+# Runtime state from local development; keep the directories via their .gitignore files.
+storage/logs/*
+!storage/logs/.gitignore
+storage/framework/cache/*
+!storage/framework/cache/.gitignore
+!storage/framework/cache/data
+storage/framework/cache/data/*
+!storage/framework/cache/data/.gitignore
+storage/framework/sessions/*
+!storage/framework/sessions/.gitignore
+storage/framework/views/*
+!storage/framework/views/.gitignore
+storage/app/*
+!storage/app/.gitignore
+!storage/app/public
+storage/app/public/*
+!storage/app/public/.gitignore
+bootstrap/cache/*.php
+
+# Editor, tooling and test leftovers
+.kiro/
+.phpunit.result.cache
+.phpunit.cache/

@@ -195,7 +195,8 @@ class User extends Authenticatable implements CanResetPassword
     public function sendResetLink()
     {
         $token = $this->createResetToken();
-        Log::info('Sent a password reset token for '.$this->email.' - token '.$token);
+        // Never log the token itself: it is enough to reset the password.
+        Log::info('Sent a password reset link to '.$this->email);
         $this->sendPasswordResetNotification($token);
     }
 

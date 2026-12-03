@@ -22,6 +22,7 @@ class TemplateTest extends TestCase
         $this->withoutExceptionHandling();
         $user = User::factory()->create();
         $team = Team::factory()->create();
+        $team->members()->attach($user->id);
 
         $response = $this->actingAs($user)->get(route('template.create'));
 
@@ -58,6 +59,7 @@ class TemplateTest extends TestCase
         $user = User::factory()->create();
         $template = Template::factory()->create(['user_id' => $user->id]);
         $team = Team::factory()->create(['name' => 'blah']);
+        $team->members()->attach($user->id);
 
         $response = $this->actingAs($user)->get(route('template.edit', $template->id));
 

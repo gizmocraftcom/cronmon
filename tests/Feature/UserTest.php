@@ -134,4 +134,106 @@ class UserTest extends TestCase
         $this->assertDatabaseMissing('users', ['username' => 'HELLOKITTY']);
         Notification::assertNothingSent();
     }
+
+    #[Test]
+    public function the_admin_user_form_only_saves_its_own_fields(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $user = User::factory()->create(['api_key' => 'original-key']);
+        $passwordHash = $user->password;
+
+        $this->actingAs($admin)->post(route('user.update', $user->id), [
+            'username' => 'renamed',
+            'email' => 'renamed@example.test',
+            'is_admin' => 0,
+            'is_silenced' => 1,
+            'new_api_key' => 0,
+            'api_key' => 'injected-key',
+            'password' => 'injected-password',
+        ])->assertRedirect(route('user.index'));
+
+        $user->refresh();
+        $this->assertSame('renamed', $user->username);
+        $this->assertTrue((bool) $user->is_silenced);
+        $this->assertSame('original-key', $user->api_key);
+        $this->assertSame($passwordHash, $user->password);
+    }
+
+    #[Test]
+    public function an_admin_can_remove_admin_rights_from_another_user_but_not_from_themselves(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $other = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->post(route('user.update', $other->id), [
+            'username' => $other->username, 'email' => $other->email, 'is_admin' => 0,
+        ])->assertSessionHasNoErrors();
+        $this->assertFalse((bool) $other->fresh()?->is_admin);
+
+        $this->actingAs($admin)->from(route('user.edit', $admin->id))->post(route('user.update', $admin->id), [
+            'username' => $admin->username, 'email' => $admin->email, 'is_admin' => 0,
+        ])->assertSessionHasErrors('is_admin');
+        $this->assertTrue((bool) $admin->fresh()?->is_admin);
+    }
+
+    #[Test]
+    public function an_admin_can_regenerate_another_users_api_key(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $user = User::factory()->create(['api_key' => 'leaked-key']);
+
+        $this->actingAs($admin)->post(route('user.update', $user->id), [
+            'username' => $user->username, 'email' => $user->email, 'new_api_key' => 0,
+        ]);
+        $this->assertSame('leaked-key', $user->fresh()?->api_key);
+
+        $this->actingAs($admin)->post(route('user.update', $user->id), [
+            'username' => $user->username, 'email' => $user->email, 'new_api_key' => 1,
+        ]);
+        $newKey = $user->fresh()?->api_key;
+        $this->assertNotSame('leaked-key', $newKey);
+        $this->assertSame(64, strlen((string) $newKey));
+    }
+
+    #[Test]
+    public function creating_a_user_ignores_fields_that_are_not_on_the_form(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->post(route('user.store'), [
+            'username' => 'newbie',
+            'email' => 'newbie@example.test',
+            'is_admin' => 0,
+            'is_silenced' => 0,
+            'new_api_key' => 0,
+            'api_key' => 'injected-key',
+        ])->assertRedirect(route('user.index'));
+
+        $user = User::where('username', 'newbie')->firstOrFail();
+        $this->assertFalse((bool) $user->is_admin);
+        $this->assertNull($user->api_key);
+    }
+
+    #[Test]
+    public function password_reset_tokens_are_not_written_to_the_log(): void
+    {
+        Notification::fake();
+        $log = \Illuminate\Support\Facades\Log::spy();
+        $user = User::factory()->create(['email' => 'reset@example.test']);
+
+        $user->sendResetLink();
+
+        $token = null;
+        Notification::assertSentTo($user, ResetPasswordNotification::class, function ($notification) use (&$token) {
+            $token = $notification->token;
+
+            return true;
+        });
+        $this->assertNotEmpty($token);
+        $log->shouldHaveReceived('info')
+            ->with('Sent a password reset link to reset@example.test')
+            ->once();
+        $log->shouldNotHaveReceived('info', [\Mockery::on(fn ($message) => str_contains((string) $message, (string) $token))]);
+    }
 }

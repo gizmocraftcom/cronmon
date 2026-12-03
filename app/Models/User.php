@@ -7,6 +7,8 @@ use Carbon\Carbon;
 use DB;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Notification;
@@ -14,9 +16,13 @@ use Illuminate\Support\Str;
 use Log;
 use Storage;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 class User extends Authenticatable implements CanResetPassword
 {
     use Notifiable;
+    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -38,17 +44,26 @@ class User extends Authenticatable implements CanResetPassword
 
     protected $jobemail;
 
-    public function jobs()
+    /**
+     * @return HasMany<Cronjob, $this>
+     */
+    public function jobs(): HasMany
     {
         return $this->hasMany(Cronjob::class);
     }
 
-    public function teams()
+    /**
+     * @return BelongsToMany<Team, $this>
+     */
+    public function teams(): BelongsToMany
     {
         return $this->belongsToMany(Team::class);
     }
 
-    public function templates()
+    /**
+     * @return HasMany<Template, $this>
+     */
+    public function templates(): HasMany
     {
         return $this->hasMany(Template::class);
     }
@@ -198,7 +213,7 @@ class User extends Authenticatable implements CanResetPassword
             $team = $team->id;
         }
 
-        return $this->teams()->pluck('team_id')->contains($team);
+        return $this->teams()->wherePivot('team_id', $team)->exists();
     }
 
     public function removeFromSystem()

@@ -46,7 +46,7 @@ services:
         target: .env
 
   redis:
-    image: redis:4
+    image: valkey/valkey:9
     networks:
       - private
     volumes:

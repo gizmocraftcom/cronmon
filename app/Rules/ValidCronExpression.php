@@ -2,10 +2,11 @@
 
 namespace App\Rules;
 
+use Closure;
 use Cron\CronExpression;
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
 
-class ValidCronExpression implements Rule
+class ValidCronExpression implements ValidationRule
 {
     /**
      * Create a new rule instance.
@@ -18,30 +19,17 @@ class ValidCronExpression implements Rule
     }
 
     /**
-     * Determine if the validation rule passes.
+     * Run the validation rule.
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
      */
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         try {
-            $cron = CronExpression::factory($value);
-
-            return true;
+            new CronExpression($value);
         } catch (\InvalidArgumentException $e) {
-            return false;
+            $fail('Invalid CRON expression');
         }
-    }
-
-    /**
-     * Get the validation error message.
-     *
-     * @return string
-     */
-    public function message()
-    {
-        return 'Invalid CRON expression';
     }
 }

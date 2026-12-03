@@ -3,7 +3,7 @@ name: build-images
 on:
   push:
     branches:
-      - master
+      - '**'
     tags:
       - '**'
   pull_request:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mysql:
-        image: mysql:5.7
+        image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: homestead
           MYSQL_DATABASE: homestead
@@ -56,7 +56,7 @@ jobs:
           cache-to: type=local,dest=/tmp/.buildx-cache
           target: ci
           build-args: |
-            PHP_VERSION=7.4
+            PHP_VERSION=8.5
           tags: localhost:5000/ohffs/cronmon:latest
 
       - name: Run tests
@@ -90,7 +90,7 @@ jobs:
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=local,dest=/tmp/.buildx-cache
           build-args: |
-            PHP_VERSION=7.4
+            PHP_VERSION=8.5
           tags: |
             ohffs/${{ github.event.repository.name }}:${{ steps.get_version.outputs.version }}
 
@@ -106,7 +106,38 @@ jobs:
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=local,dest=/tmp/.buildx-cache
           build-args: |
-            PHP_VERSION=7.4
+            PHP_VERSION=8.5
           tags: |
             ohffs/${{ github.event.repository.name }}:latest
 
+  php86:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: homestead
+          MYSQL_DATABASE: homestead
+        ports:
+          - 33306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up PHP 8.6
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: pdo_mysql, zip, bcmath, intl, pcntl
+          tools: composer:v2
+        env:
+          update: true
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Prepare environment
+        run: rm -fv .env && cp -v .env.github .env && php artisan key:generate && php artisan config:clear
+      - name: Run tests
+        run: CI=1 APP_ENV=testing vendor/bin/phpunit -c phpunit.github.xml
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress

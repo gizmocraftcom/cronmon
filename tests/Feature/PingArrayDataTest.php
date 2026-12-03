@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Models\User;
 use Tests\TestCase;
@@ -34,7 +35,7 @@ class PingArrayDataTest extends TestCase
         $this->assertSame(json_encode($input), $job->pings()->first()->data);
     }
 
-    /** @test */
+    #[Test]
     public function list_array_in_query_string_is_logged_as_json()
     {
         $job = $this->loggingJob();
@@ -44,7 +45,7 @@ class PingArrayDataTest extends TestCase
         $this->assertLoggedAs($job, $response, ['x']);
     }
 
-    /** @test */
+    #[Test]
     public function associative_array_in_query_string_is_logged_as_json()
     {
         $job = $this->loggingJob();
@@ -54,7 +55,7 @@ class PingArrayDataTest extends TestCase
         $this->assertLoggedAs($job, $response, ['a' => 'x']);
     }
 
-    /** @test */
+    #[Test]
     public function json_body_object_is_logged_as_json()
     {
         $job = $this->loggingJob();
@@ -64,7 +65,7 @@ class PingArrayDataTest extends TestCase
         $this->assertLoggedAs($job, $response, ['k' => 'v']);
     }
 
-    /** @test */
+    #[Test]
     public function json_body_empty_array_is_logged_as_json()
     {
         $job = $this->loggingJob();

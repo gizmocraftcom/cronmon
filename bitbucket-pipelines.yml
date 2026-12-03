@@ -1,0 +1,65 @@
+# Blocking CI gate: PHP 8.5 tests, PHP 8.6 tests and PHPStan (PHP 8.6 target).
+# No step sets any failure tolerance, so a failure in any step fails the pipeline.
+
+definitions:
+  caches:
+    composer: ~/.composer/cache
+  services:
+    mysql:
+      image: mysql:8.0
+      variables:
+        MYSQL_ROOT_PASSWORD: homestead
+        MYSQL_DATABASE: homestead
+        MYSQL_ROOT_HOST: '%'
+
+pipelines:
+  default:
+    - step:
+        name: test-php85
+        image: php:8.5-cli
+        caches:
+          - composer
+        services:
+          - mysql
+        script: &test-script
+          - export DEBIAN_FRONTEND=noninteractive
+          - apt-get update -qq
+          - apt-get install -y -qq git unzip curl libzip-dev libicu-dev libonig-dev
+          - docker-php-ext-install -j"$(nproc)" pdo_mysql zip bcmath intl pcntl
+          - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+          - export COMPOSER_CACHE_DIR="$HOME/.composer/cache"
+          - export COMPOSER_ALLOW_SUPERUSER=1
+          - composer install --no-interaction --no-progress --prefer-dist
+          # Bitbucket service containers share localhost; real env vars override .env.
+          - cp .env.github .env
+          - export DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=homestead DB_USERNAME=root DB_PASSWORD=homestead
+          - |
+            for i in $(seq 1 60); do
+              php -r 'try { new PDO("mysql:host=127.0.0.1;port=3306;dbname=homestead", "root", "homestead"); exit(0); } catch (Throwable $e) { exit(1); }' && break
+              echo "Waiting for MySQL ($i)..."; sleep 2
+            done
+          - php artisan config:clear
+          - CI=1 APP_ENV=testing vendor/bin/phpunit -c phpunit.github.xml
+    - step:
+        name: test-php86
+        image: php:8.6-cli
+        caches:
+          - composer
+        services:
+          - mysql
+        script: *test-script
+    - step:
+        name: phpstan
+        image: php:8.5-cli
+        caches:
+          - composer
+        script:
+          - export DEBIAN_FRONTEND=noninteractive
+          - apt-get update -qq
+          - apt-get install -y -qq git unzip curl libzip-dev libicu-dev libonig-dev
+          - docker-php-ext-install -j"$(nproc)" pdo_mysql zip bcmath intl pcntl
+          - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+          - export COMPOSER_CACHE_DIR="$HOME/.composer/cache"
+          - export COMPOSER_ALLOW_SUPERUSER=1
+          - composer install --no-interaction --no-progress --prefer-dist
+          - vendor/bin/phpstan analyse --memory-limit=1G --no-progress

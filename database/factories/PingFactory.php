@@ -5,6 +5,9 @@ namespace Database\Factories;
 use App\Models\Ping;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<Ping>
+ */
 class PingFactory extends Factory
 {
     /**

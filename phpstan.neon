@@ -1,0 +1,13 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+
+parameters:
+    phpVersion: 80600
+    paths:
+        - app
+        - config
+        - database
+        - routes
+        - tests
+    level: 2

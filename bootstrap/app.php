@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -39,6 +40,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class]);
         $middleware->alias(['admin.only' => \App\Http\Middleware\AdminOnly::class]);
 
+    })
+    ->withSchedule(function (Schedule $schedule) {
+        $schedule->command('cronmon:checkjobs')->everyFiveMinutes()->withoutOverlapping();
+        $schedule->command('cronmon:truncatepings')->weekly();
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->report(function (\Throwable $e){

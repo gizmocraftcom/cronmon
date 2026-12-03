@@ -22,6 +22,7 @@ stages:
   - deploy
 
 variables:
+  PHP_VERSION: "8.5"
   QA_IMAGE_NAME: $CI_REGISTRY/$CI_PROJECT_PATH:qa-$CI_COMMIT_SHA
   PROD_IMAGE_NAME: $CI_REGISTRY/$CI_PROJECT_PATH:prod-$CI_COMMIT_SHA
   LOCAL_QA_IMAGE_NAME: localhost:5000/$CI_PROJECT_PATH:qa-$CI_COMMIT_SHA
@@ -38,7 +39,7 @@ test:
   image: $QA_IMAGE_NAME
 
   services:
-  - mysql:5.7
+  - mysql:8.0
 
   variables:
     MYSQL_DATABASE: homestead
@@ -65,6 +66,40 @@ test:
   - php vendor/bin/phpunit --colors=never --testdox
   - if [[ -f /usr/local/bin/security-checker ]]; then php /usr/local/bin/security-checker security:check ./composer.lock ; fi
   - if [[ -f /usr/local/bin/phpcs ]]; then php /usr/local/bin/phpcs --config-set ignore_warnings_on_exit 1 ; php /usr/local/bin/phpcs --standard=PSR2 app ; fi
+
+# Shared setup for jobs running on the official php:X-cli images
+.php-cli-setup: &php-cli-setup
+  - apt-get update -qq
+  - apt-get install -y -qq git unzip libzip-dev libicu-dev libldap2-dev libpng-dev
+  - docker-php-ext-install -j"$(nproc)" pdo_mysql zip bcmath intl ldap pcntl gd
+  - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+  - composer install --no-interaction --prefer-dist --no-progress
+
+test:php86:
+  stage: test
+  image: php:8.6-cli
+  services:
+  - mysql:8.0
+  variables:
+    MYSQL_DATABASE: homestead
+    MYSQL_ROOT_PASSWORD: secret
+    MYSQL_USER: homestead
+    MYSQL_PASSWORD: secret
+  script:
+  - *php-cli-setup
+  - php --version
+  - cp -f .env.gitlab .env
+  - export APP_ENV=testing
+  - php artisan key:generate
+  - php artisan config:clear
+  - CI=1 php vendor/bin/phpunit -c phpunit.github.xml --colors=never --testdox
+
+phpstan:
+  stage: test
+  image: php:8.5-cli
+  script:
+  - *php-cli-setup
+  - php vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
 build-qa-tagged:
   stage: build-qa

@@ -6,11 +6,17 @@ use App\Models\CronUuid;
 use Carbon\Carbon;
 use Cron\CronExpression;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 class Cronjob extends Model
 {
+    /** @use HasFactory<\Database\Factories\CronjobFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -29,17 +35,26 @@ class Cronjob extends Model
         'week' => 'Weeks',
     ];
 
-    public function user()
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function pings()
+    /**
+     * @return HasMany<Ping, $this>
+     */
+    public function pings(): HasMany
     {
         return $this->hasMany(Ping::class);
     }
 
-    public function team()
+    /**
+     * @return BelongsTo<Team, $this>
+     */
+    public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);
     }
@@ -84,11 +99,11 @@ class Cronjob extends Model
 
     protected function isAwolViaCron()
     {
-        $shouldHaveLastRunDate = Carbon::instance(CronExpression::factory($this->cron_schedule)->getPreviousRunDate());
-        $shouldNextRunDate = Carbon::instance(CronExpression::factory($this->cron_schedule)->getNextRunDate());
-        $periodInMinutes = $shouldNextRunDate->diffInMinutes($shouldHaveLastRunDate);
+        $shouldHaveLastRunDate = Carbon::instance((new CronExpression($this->cron_schedule))->getPreviousRunDate());
+        $shouldNextRunDate = Carbon::instance((new CronExpression($this->cron_schedule))->getNextRunDate());
+        $periodInMinutes = $shouldHaveLastRunDate->diffInMinutes($shouldNextRunDate);
         $graceMinutes = $this->getGraceInMinutes();
-        if (now()->diffInMinutes($this->last_run) > ($periodInMinutes + $graceMinutes)) {
+        if (abs(now()->diffInMinutes($this->last_run)) > ($periodInMinutes + $graceMinutes)) {
             return true;
         }
 
@@ -99,7 +114,7 @@ class Cronjob extends Model
     {
         $now = Carbon::now();
         $graceTime = $this->getGraceTimeInMinutes();
-        if ($now->diffInMinutes($this->last_run) > $graceTime) {
+        if (abs($now->diffInMinutes($this->last_run)) > $graceTime) {
             return true;
         }
 
@@ -246,7 +261,7 @@ class Cronjob extends Model
         if (! $this->fallback_email) {
             return false;
         }
-        $triggerDate = $this->last_run->addHours(config('cronmon.fallback_delay', 24));
+        $triggerDate = $this->last_run->addHours((int) config('cronmon.fallback_delay', 24));
         if ($triggerDate->gte(now())) {
             return false;
         }

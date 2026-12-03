@@ -52,7 +52,7 @@ class CronmonDiscover extends Command
         $schedule = app()->make(\Illuminate\Console\Scheduling\Schedule::class);
 
         $responses = collect($schedule->events())->map(function ($event) {
-            $cron = CronExpression::factory($event->expression);
+            $cron = new CronExpression($event->expression);
             $date = Carbon::now();
             if ($event->timezone) {
                 $date->setTimezone($event->timezone);

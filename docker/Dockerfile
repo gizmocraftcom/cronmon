@@ -1,4 +1,5 @@
-FROM uogsoe/soe-php-apache:7.2
+ARG PHP_VERSION=8.5
+FROM php:${PHP_VERSION}-apache
 
 WORKDIR /var/www/html
 

@@ -6,6 +6,9 @@ use App\Models\Template;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<Template>
+ */
 class TemplateFactory extends Factory
 {
     /**

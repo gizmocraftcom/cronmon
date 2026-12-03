@@ -89,7 +89,7 @@ services:
         target: .env
 
   redis:
-    image: redis:5.0.5
+    image: valkey/valkey:9
     deploy:
       labels:
         - "traefik.enable=false"
@@ -99,7 +99,7 @@ services:
       - redis:/data
 
   mysql:
-    image: mysql:5.7
+    image: mysql:8.4
     deploy:
       labels:
         - "traefik.enable=false"

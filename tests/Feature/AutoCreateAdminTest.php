@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -13,7 +14,7 @@ class AutoCreateAdminTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function we_can_automatically_create_an_admin_user_automatically()
     {
         config(['cronmon.admin_username' => 'jenny']);
@@ -29,7 +30,7 @@ class AutoCreateAdminTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function we_can_automatically_create_an_admin_user_automatically_via_the_content_of_files()
     {
         $usernameFile = tempnam(sys_get_temp_dir(), 'prefixx');

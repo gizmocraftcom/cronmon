@@ -7,7 +7,7 @@ stack.yml
 public/build
 
 # Local secrets: the image symlinks .env to the Docker secret at runtime.
-# Tracked test env files (.env.github etc.) stay, CI copies them inside the image.
+# (.env.github and .env.example hold no secrets and are not excluded.)
 .env
 
 # Runtime state from local development; keep the directories via their .gitignore files.

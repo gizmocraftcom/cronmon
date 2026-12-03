@@ -1,0 +1,528 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Update the Sneaker_Manifest": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501159
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228509634
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228528618
+      }
+    ],
+    "1.2 Verify the fork source on PHP 8.5 and PHP 8.6 and fix failures": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501190
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228532386
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228701639
+      }
+    ],
+    "1.4 Commit the fork changes and create the local tag `v6.0.0`": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501211
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228705682
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228726470
+      }
+    ],
+    "1.5 Push `v6.0.0` after user confirmation": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501242
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228752731
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228778135
+      }
+    ],
+    "2. Gate: wait for the user to confirm the Packagist submission": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501264
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228841438
+      }
+    ],
+    "3.1 Create the Upgrade_Branch": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501286
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228845272
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228867471
+      }
+    ],
+    "3.2 Update `composer.json` and regenerate `composer.lock`": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501308
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228870886
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228950456
+      }
+    ],
+    "3.3 Validate the Composer result": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501328
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228955286
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228990321
+      }
+    ],
+    "3.4 Commit the Composer upgrade stage": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501353
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228993946
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229229702
+      }
+    ],
+    "4. Checkpoint - Composer upgrade stage": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501378
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229235773
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229251830
+      }
+    ],
+    "5.1 Rewrite the PHPUnit configuration files for PHPUnit 13": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501400
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229257217
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229307099
+      }
+    ],
+    "5.2 Convert PHPUnit doc-comment annotations to attributes": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501421
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229257901
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229307708
+      }
+    ],
+    "5.3 Apply the Laravel 12 and 13 application fixes": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501452
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229312576
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796230655165
+      }
+    ],
+    "5.4 Fix Livewire, Guzzler and BrowserKit usage and get the Test_Suite green": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501474
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796230658676
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286613815
+      }
+    ],
+    "5.5 Add the PHPStan configuration and fix its findings": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501495
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286619130
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286812894
+      }
+    ],
+    "5.7 Commit the code fixes stage": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501517
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286816806
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286858146
+      }
+    ],
+    "6. Checkpoint - Code fixes stage": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501538
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286861490
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286894062
+      }
+    ],
+    "7.1 Switch the Dockerfile to the official `php:8.5-apache` image": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501559
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286898114
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288631324
+      }
+    ],
+    "7.2 Create `bitbucket-pipelines.yml`": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501582
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286899670
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288631522
+      }
+    ],
+    "7.3 Update `.github/workflows/main.yml`": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501608
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286900670
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288633047
+      }
+    ],
+    "7.4 Update `.gitlab-ci.yml`": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501642
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286901735
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288634020
+      }
+    ],
+    "7.5 Update `.travis.yml`": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501664
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286902168
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288634361
+      }
+    ],
+    "7.6 Audit the CI and Docker files for old PHP versions": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501686
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288729015
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288790521
+      }
+    ],
+    "7.7 Create the release gate script `scripts/release-tag.sh`": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501709
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288638478
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288725478
+      }
+    ],
+    "7.9 Commit the CI and Docker stage": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501730
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288793680
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288815699
+      }
+    ],
+    "8. Checkpoint - CI and Docker stage": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501752
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288819290
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289131509
+      }
+    ],
+    "9.1 Run the final verification on PHP 8.5 and PHP 8.6": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501775
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289135389
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289204803
+      }
+    ],
+    "9.2 Create the local tag `4.0` on the final commit": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501794
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289208198
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289235942
+      }
+    ],
+    "9.3 Push the branch and tag `4.0` after user confirmation": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228501817
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289299372
+      },
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289333648
+      }
+    ],
+    "1. Stage 1: Sneaker fork release (in `/tmp/sneaker-fork`)": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796228778169
+      }
+    ],
+    "3. Stage 2: Composer upgrade (in the Cronmon repository)": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796229229734
+      }
+    ],
+    "5. Stage 3: Application and test code fixes": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796286858169
+      }
+    ],
+    "7. Stage 4: CI and Docker updates": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796288815723
+      }
+    ],
+    "9. Stage 5: Release tag": [
+      {
+        "executionId": "b9b317cf-7f93-4881-baac-28385372ad91",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796289333678
+      }
+    ]
+  }
+}

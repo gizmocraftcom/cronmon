@@ -1,0 +1,823 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the branch from the correct base": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612751
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296617133
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296639536
+      }
+    ],
+    "1.2 Record the baseline test results": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612788
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296643195
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296717708
+      }
+    ],
+    "2.1 Implement the `JobList` component": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612811
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296722525
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296805349
+      }
+    ],
+    "2.2 Implement the `JobTabs` component": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612835
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296809718
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296859338
+      }
+    ],
+    "2.3 Implement the `ApiKeyToggle` component": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612858
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296723046
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296805893
+      }
+    ],
+    "2.4 Swap the mount points and delete the Vue code": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612882
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296862752
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296956098
+      }
+    ],
+    "2.5 Write the example tests for the new components": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612910
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296962092
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297197767
+      }
+    ],
+    "2.11 Verify and commit stage 1": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612931
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297201465
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297283247
+      }
+    ],
+    "3.1 Set up Vite, Tailwind 4 and `resources/css/app.css`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612952
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297287624
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297386915
+      }
+    ],
+    "3.2 Switch the layout to `@vite` and make tests build-free": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612973
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297391145
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297523073
+      }
+    ],
+    "3.3 Migrate Tailwind 0.6 classes in all views": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296612994
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297527026
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297601776
+      }
+    ],
+    "3.4 Replace Bootstrap 3 and Bulma classes": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613014
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297605789
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297714323
+      }
+    ],
+    "3.5 Add a view class guard test": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613034
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297718482
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297786143
+      }
+    ],
+    "3.6 Remove the Mix build and committed build output": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613058
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297391737
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297523152
+      }
+    ],
+    "3.7 Verify and commit stage 2": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613077
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297789778
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297936780
+      }
+    ],
+    "4.1 Move the bell animations into `app.css`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613101
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297941932
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298241329
+      }
+    ],
+    "4.2 Bundle Font Awesome from npm": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613122
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298245580
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298295598
+      }
+    ],
+    "4.3 Update the icon classes in the views": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613141
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297942958
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298241944
+      }
+    ],
+    "4.4 Add the icon build check and the FA4 class check": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613161
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298299921
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298435543
+      }
+    ],
+    "4.5 Document Font Awesome loading": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613181
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298300743
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298435580
+      }
+    ],
+    "4.6 Verify and commit stage 3": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613205
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298444244
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298586586
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613224
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298590219
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298852064
+      }
+    ],
+    "6.1 Write `tests/Feature/JobTest.php`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613244
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298861302
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299014681
+      }
+    ],
+    "6.2 Write `tests/Feature/UserTest.php`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613274
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298861342
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299014749
+      }
+    ],
+    "6.3 Write `tests/Feature/ProfileTest.php`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613295
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298861619
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299015519
+      }
+    ],
+    "6.4 Write `tests/Feature/AuthTest.php`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613316
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298862622
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299016469
+      }
+    ],
+    "6.5 Write `tests/Feature/TeamTest.php`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613337
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298863302
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299017988
+      }
+    ],
+    "6.6 Verify and commit stage 4": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613357
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299064864
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299264042
+      }
+    ],
+    "7.1 Delete the test layers": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613378
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299272143
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299324169
+      }
+    ],
+    "7.2 Remove the packages and the Dusk provider registration": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613398
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299272228
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299324204
+      }
+    ],
+    "7.3 Move `ApiTest` and clean the PHPUnit configs": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613420
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299272569
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299324237
+      }
+    ],
+    "7.4 Verify and commit stage 5": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613442
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299330108
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299515935
+      }
+    ],
+    "8.1 Update the Dockerfile and `.dockerignore`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613465
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299523949
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299660146
+      }
+    ],
+    "8.2 Update `bitbucket-pipelines.yml`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613487
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299524214
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299660226
+      }
+    ],
+    "8.3 Update `.github/workflows/main.yml`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613509
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299525239
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299660373
+      }
+    ],
+    "8.4 Update `.gitlab-ci.yml`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613536
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299526300
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299660660
+      }
+    ],
+    "8.5 Update `.travis.yml`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613568
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299526836
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299661398
+      }
+    ],
+    "8.6 Verify and commit stage 6": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613590
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299665002
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299831099
+      }
+    ],
+    "9. Checkpoint - Quality gates": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613613
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299835308
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796300040368
+      }
+    ],
+    "10.1 Build the `ci` and `prod` targets and run the tests in the `ci` image": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613633
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796300044474
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796300191312
+      }
+    ],
+    "10.2 Check the build output in the `prod` image": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613651
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796300195290
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796301602598
+      }
+    ],
+    "11.1 Prepare a local SQLite instance with sample data": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613672
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796301606948
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796301670122
+      }
+    ],
+    "11.2 Serve the app and capture the key pages": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613692
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796301674169
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796302468590
+      }
+    ],
+    "12.1 Push `feature/frontend-tailwind4-livewire` to `origin`": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296613713
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796302474242
+      },
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796302512369
+      }
+    ],
+    "1. Create the branch and record a baseline": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796296717737
+      }
+    ],
+    "2. Stage 1: Replace the Vue components with Livewire components": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297283270
+      }
+    ],
+    "3. Stage 2: Migrate to Vite and Tailwind CSS 4": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796297936812
+      }
+    ],
+    "4. Stage 3: Bell animations and Font Awesome": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796298586621
+      }
+    ],
+    "6. Stage 4: Port the BrowserKit tests to feature tests": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299264086
+      }
+    ],
+    "7. Stage 5: Remove BrowserKit and Dusk": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299515961
+      }
+    ],
+    "8. Stage 6: Dockerfile and CI updates": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796299831130
+      }
+    ],
+    "10. Docker verification": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796301602629
+      }
+    ],
+    "11. Collect material for the manual visual check": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796302468622
+      }
+    ],
+    "12. Push the branch and report the pull request link": [
+      {
+        "executionId": "49bc358a-3cdf-4958-a15e-e820bb0711bc",
+        "chatSessionId": "sess_6e902fa2-0699-4921-a8e9-8e47623dcc81",
+        "timestamp": 1796302512402
+      }
+    ]
+  }
+}

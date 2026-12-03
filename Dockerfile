@@ -1,8 +1,36 @@
 ### PHP version we are targetting
-ARG PHP_VERSION=7.4
+ARG PHP_VERSION=8.5
+
+### Shared base: official PHP+Apache image plus what Cronmon needs
+FROM php:${PHP_VERSION}-apache as base
+
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+ENV COMPOSER_HOME=/tmp/composer
+
+#- system libs and tools (git/unzip for composer, curl/netcat for app-start and app-healthcheck)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git unzip curl netcat-openbsd ldap-utils \
+        libldap2-dev libzip-dev libicu-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+#- php extensions (opcache is built into PHP core since 8.5, so it is not installed separately)
+RUN docker-php-ext-configure ldap --with-libdir=lib/$(dpkg-architecture -q DEB_BUILD_MULTIARCH) && \
+    docker-php-ext-install -j$(nproc) pdo_mysql ldap zip bcmath intl pcntl && \
+    pecl install redis-6.3.0 && \
+    docker-php-ext-enable redis
+
+#- apache: mod_rewrite and the laravel public dir as document root
+RUN a2enmod rewrite && \
+    sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf && \
+    sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf && \
+    sed -ri -e 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
 
 ### Placeholder for basic dev stage for use with docker-compose
-FROM uogsoe/soe-php-apache:${PHP_VERSION} as dev
+FROM base as dev
 
 COPY docker/app-start docker/app-healthcheck /usr/local/bin/
 RUN chmod u+x /usr/local/bin/app-start /usr/local/bin/app-healthcheck
@@ -30,11 +58,12 @@ RUN npm install && \
 
 
 ### Prod php dependencies
-FROM uogsoe/soe-php-apache:${PHP_VERSION} as prod-composer
+FROM base as prod-composer
 ENV APP_ENV=production
 ENV APP_DEBUG=0
 
 WORKDIR /var/www/html
+RUN chown nobody /var/www/html && mkdir -p /tmp/composer && chown nobody /tmp/composer
 
 USER nobody
 
@@ -42,6 +71,9 @@ USER nobody
 RUN mkdir -p database/seeders database/factories
 
 COPY composer.* ./
+
+#- local path repositories referenced by composer.json (e.g. packages/guzzler)
+COPY packages ./packages
 
 RUN composer install \
     --no-interaction \
@@ -70,9 +102,6 @@ WORKDIR /var/www/html
 
 ENV APP_ENV=production
 ENV APP_DEBUG=0
-
-#- install the redis php extension
-RUN php -m | grep -q redis || pecl install redis-5.0.2 && docker-php-ext-enable redis
 
 #- Copy our start scripts and php/ldap configs in
 COPY docker/ldap.conf /etc/ldap/ldap.conf

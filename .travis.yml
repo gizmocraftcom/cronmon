@@ -4,13 +4,17 @@ os:
 language: php
 
 php:
-  - '7.4'
-  
+  - '8.5'
+  # PHP 8.6 is a blocking entry (no allow_failures). Travis may not offer an
+  # '8.6' version name, so 'nightly' is used; switch to '8.6' once available.
+  - nightly
+
 before_script:
   - composer self-update
   - cp .env.travis .env
   - composer install --no-interaction
   - phpenv rehash
-  
+
 script:
   - vendor/bin/phpunit
+  - vendor/bin/phpstan analyse --memory-limit=1G

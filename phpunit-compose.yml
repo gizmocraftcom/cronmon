@@ -8,7 +8,7 @@ services:
       context: .
       dockerfile: phpunit.Dockerfile
       args:
-        PHP_VERSION: 7.3
+        PHP_VERSION: "8.5"
     depends_on:
       mysql:
         condition: service_healthy

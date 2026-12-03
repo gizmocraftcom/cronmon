@@ -70,8 +70,10 @@ test:
 # Shared setup for jobs running on the official php:X-cli images
 .php-cli-setup: &php-cli-setup
   - apt-get update -qq
-  - apt-get install -y -qq git unzip libzip-dev libicu-dev libldap2-dev libpng-dev
+  - apt-get install -y -qq git unzip libzip-dev libicu-dev libldap2-dev libpng-dev libonig-dev
   - docker-php-ext-install -j"$(nproc)" pdo_mysql zip bcmath intl ldap pcntl gd
+  # php:8.6 images no longer compile mbstring in
+  - php -m | grep -qix mbstring || docker-php-ext-install mbstring
   - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
   - composer install --no-interaction --prefer-dist --no-progress
 

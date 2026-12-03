@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="bg-white shadow p-8 mb-4">
-    <div class="text-orange-dark font-light mb-8 bg-orange-lightest -mx-8 -mt-8">
-        <h4 class="title text-orange-dark font-light text-2xl p-4 flex justify-between">
+    <div class="text-orange-600 font-light mb-8 bg-orange-50 -mx-8 -mt-8">
+        <h4 class="title text-orange-600 font-light text-2xl p-4 flex justify-between">
             <span class="flex-1">User details for {{ $user->username }}</span>
             <span class="flex-1 text-right">
                 <a class="button text-base" href="{{{ route('user.edit', $user->id) }}}">Edit user</a>
@@ -14,12 +14,12 @@
 </div>
 
 <div class="bg-white shadow p-8 mb-4">
-    <div class="text-orange-dark font-light mb-8 bg-orange-lightest -mx-8 -mt-8">
-        <h4 class="title text-orange-dark font-light text-2xl p-4 flex justify-between">
+    <div class="text-orange-600 font-light mb-8 bg-orange-50 -mx-8 -mt-8">
+        <h4 class="title text-orange-600 font-light text-2xl p-4 flex justify-between">
             <span class="flex-1">Jobs</span>
         </h4>
     </div>
-    @include('job.partials.index', ['jobs' => $user->getAvailableJobs()])
+    @include('job.partials.index', ['source' => 'user', 'subjectId' => $user->id])
 </div>
 
 @endsection

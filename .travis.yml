@@ -9,11 +9,19 @@ php:
   # '8.6' version name, so 'nightly' is used; switch to '8.6' once available.
   - nightly
 
+before_install:
+  - nvm install 26
+  - nvm use 26
+  - node --version
+
 before_script:
   - composer self-update
   - cp .env.travis .env
   - composer install --no-interaction
   - phpenv rehash
+  - npm ci
+  - npm run build
+  - npm audit --audit-level=high
 
 script:
   - vendor/bin/phpunit

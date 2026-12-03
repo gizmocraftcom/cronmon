@@ -6,16 +6,16 @@ use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Models\Team;
 use App\Models\User;
-use BlastCloud\Guzzler\UsesGuzzler;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
 
 class CronjobApiCrudTest extends TestCase
 {
     use RefreshDatabase;
-    use UsesGuzzler;
 
     #[Test]
     public function we_can_create_a_new_cronjob_entry_via_an_api_call()
@@ -171,15 +171,35 @@ class CronjobApiCrudTest extends TestCase
     #[Test]
     public function there_is_an_artisan_command_to_populate_the_cronjob_entries()
     {
-        $client = $this->guzzler->getClient();
-        $this->app->instance(\GuzzleHttp\Client::class, $client);
-        $this->guzzler->queueResponse(new \GuzzleHttp\Psr7\Response(200, [], '{job: {}}'));
-        $this->guzzler->queueResponse(new \GuzzleHttp\Psr7\Response(200, [], '{job: {}}'));
-        $user = User::factory()->create(['api_key' => 'hello']);
+        Http::fake([
+            'example.com/*' => Http::response(['job' => []]),
+        ]);
 
         $this->artisan('cronmon:discover http://example.com/ hello')
             ->expectsOutput('"Cronmon cronmon:checkjobs" Success')
             ->expectsOutput('"Cronmon cronmon:truncatepings" Success')
+            ->assertExitCode(0);
+
+        Http::assertSentCount(2);
+        Http::assertSent(fn (Request $request) => $request->method() === 'POST'
+            && $request->url() === 'http://example.com/'
+            && $request->isJson()
+            && $request['name'] === 'Cronmon cronmon:checkjobs'
+            && is_string($request['schedule'])
+            && $request['api_key'] === 'hello');
+        Http::assertSent(fn (Request $request) => $request['name'] === 'Cronmon cronmon:truncatepings');
+    }
+
+    #[Test]
+    public function the_artisan_command_reports_failed_api_calls()
+    {
+        Http::fake([
+            'example.com/*' => Http::response([], 422),
+        ]);
+
+        $this->artisan('cronmon:discover http://example.com/ hello')
+            ->expectsOutput('"Cronmon cronmon:checkjobs" Failed : Unprocessable Entity')
+            ->expectsOutput('"Cronmon cronmon:truncatepings" Failed : Unprocessable Entity')
             ->assertExitCode(0);
     }
 

@@ -4,6 +4,7 @@
 definitions:
   caches:
     composer: ~/.composer/cache
+    node: ~/.npm
   services:
     mysql:
       image: mysql:8.0
@@ -19,12 +20,13 @@ pipelines:
         image: php:8.5-cli
         caches:
           - composer
+          - node
         services:
           - mysql
         script: &test-script
           - export DEBIAN_FRONTEND=noninteractive
           - apt-get update -qq
-          - apt-get install -y -qq git unzip curl libzip-dev libicu-dev libonig-dev
+          - apt-get install -y -qq git unzip curl xz-utils libzip-dev libicu-dev libonig-dev
           - docker-php-ext-install -j"$(nproc)" pdo_mysql zip bcmath intl pcntl
           # php:8.6 images no longer compile mbstring in
           - php -m | grep -qix mbstring || docker-php-ext-install mbstring
@@ -32,6 +34,14 @@ pipelines:
           - export COMPOSER_CACHE_DIR="$HOME/.composer/cache"
           - export COMPOSER_ALLOW_SUPERUSER=1
           - composer install --no-interaction --no-progress --prefer-dist
+          # Node.js (Active LTS major 26, pinned full version) from the official binary tarball
+          - export NODE_VERSION=26.14.0
+          - curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-$(dpkg --print-architecture | sed 's/amd64/x64/')".tar.xz | tar -xJ -C /usr/local --strip-components=1 --exclude='*.md' --exclude=LICENSE
+          - node --version && npm --version
+          # Build front-end assets (public/build) so BuildAssetsTest runs for real
+          - npm ci
+          - npm audit --audit-level=high
+          - npm run build
           # Bitbucket service containers share localhost; real env vars override .env.
           - cp .env.github .env
           - export DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=homestead DB_USERNAME=root DB_PASSWORD=homestead
@@ -47,6 +57,7 @@ pipelines:
         image: php:8.6-cli
         caches:
           - composer
+          - node
         services:
           - mysql
         script: *test-script

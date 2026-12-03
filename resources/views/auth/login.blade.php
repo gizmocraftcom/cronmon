@@ -8,15 +8,15 @@
 
                 <div class="mb-2">
                     <label class="label">Username or Email</label>
-                    <input class="shadow appearance-none border focus:border-grey-dark rounded w-full py-2 px-3 text-grey-darker leading-tight" type="text" name="login" required autofocus>
+                    <input class="shadow appearance-none border focus:border-gray-500 rounded w-full py-2 px-3 text-gray-600 leading-tight" type="text" name="login" required autofocus>
                 </div>
                 <div class="mb-8">
                     <label class="label">Password</label>
-                    <input class="shadow appearance-none border focus:border-grey-dark rounded w-full py-2 px-3 text-grey-darker leading-tight" type="password" name="password" required>
+                    <input class="shadow appearance-none border focus:border-gray-500 rounded w-full py-2 px-3 text-gray-600 leading-tight" type="password" name="password" required>
                 </div>
                 <div class="flex items-center justify-between">
-                    <button class="bg-orange hover:bg-orange-dark focus:bg-orange-dark text-white font-bold py-2 px-4 rounded">Log in</button>
-                    <a class="text-orange-dark hover:text-orange-darker is-pulled-right" href="{{ url('/password/reset') }}">
+                    <button class="bg-orange-500 hover:bg-orange-600 focus:bg-orange-600 text-white font-bold py-2 px-4 rounded">Log in</button>
+                    <a class="text-orange-600 hover:text-orange-800" href="{{ url('/password/reset') }}">
                         Forgot Your Password?
                     </a>
                 </div>

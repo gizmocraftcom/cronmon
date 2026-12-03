@@ -47,11 +47,7 @@ test:
     MYSQL_USER: homestead
     MYSQL_PASSWORD: secret
 
-  # If you need Node.js
-  #- curl -sL https://deb.nodesource.com/setup_10.x | bash -
-  #- apt-get install -y nodejs
-  #- npm install
-  #- npm run dev
+  # The ci image already contains public/build (built by the Dockerfile frontend stage), so no Node step is needed.
 
   script:
   # - php vendor/bin/phpunit --coverage-text --colors=never
@@ -77,18 +73,29 @@ test:
   - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
   - composer install --no-interaction --prefer-dist --no-progress
 
+# Node.js for the Vite build, from the official binary tarball (Active LTS major 26)
+.node-setup: &node-setup
+  - apt-get install -y -qq xz-utils
+  - curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-$(dpkg --print-architecture | sed 's/amd64/x64/;s/arm64/arm64/').tar.xz" | tar -xJ -C /usr/local --strip-components=1 --exclude='*.md' --exclude=LICENSE
+  - node --version && npm --version
+
 test:php86:
   stage: test
   image: php:8.6-cli
   services:
   - mysql:8.0
   variables:
+    NODE_VERSION: "26.14.0"
     MYSQL_DATABASE: homestead
     MYSQL_ROOT_PASSWORD: secret
     MYSQL_USER: homestead
     MYSQL_PASSWORD: secret
   script:
   - *php-cli-setup
+  - *node-setup
+  - npm ci
+  - npm run build
+  - npm audit --audit-level=high
   - php --version
   - cp -f .env.gitlab .env
   - export APP_ENV=testing

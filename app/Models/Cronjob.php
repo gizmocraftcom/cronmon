@@ -99,11 +99,16 @@ class Cronjob extends Model
 
     protected function isAwolViaCron()
     {
-        $shouldHaveLastRunDate = Carbon::instance((new CronExpression($this->cron_schedule))->getPreviousRunDate());
-        $shouldNextRunDate = Carbon::instance((new CronExpression($this->cron_schedule))->getNextRunDate());
+        // Use a single "now" (Carbon's clock, so it can be frozen in tests) for every calculation.
+        // The current minute counts as the previous run when it is a scheduled minute, otherwise
+        // the period would span two intervals and delay alerts.
+        $now = now();
+        $cron = new CronExpression($this->cron_schedule);
+        $shouldHaveLastRunDate = Carbon::instance($cron->getPreviousRunDate($now, 0, true));
+        $shouldNextRunDate = Carbon::instance($cron->getNextRunDate($now));
         $periodInMinutes = $shouldHaveLastRunDate->diffInMinutes($shouldNextRunDate);
         $graceMinutes = $this->getGraceInMinutes();
-        if (abs(now()->diffInMinutes($this->last_run)) > ($periodInMinutes + $graceMinutes)) {
+        if (abs($now->diffInMinutes($this->last_run)) > ($periodInMinutes + $graceMinutes)) {
             return true;
         }
 

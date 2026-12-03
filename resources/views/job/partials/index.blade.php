@@ -1,1 +1,1 @@
-<job-list :jobs='@json($jobs)'></job-list>
+@livewire('job-list', ['source' => $source, 'subjectId' => $subjectId ?? null])

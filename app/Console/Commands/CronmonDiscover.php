@@ -4,8 +4,8 @@ namespace App\Console\Commands;
 
 use Carbon\Carbon;
 use Cron\CronExpression;
-use GuzzleHttp\Client;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 class CronmonDiscover extends Command
@@ -23,23 +23,6 @@ class CronmonDiscover extends Command
      * @var string
      */
     protected $description = 'Update cronmon entries based on the Laravel schedular';
-
-    /**
-     * @var client
-     */
-    public $client;
-
-    /**
-     * Create a new command instance.
-     *
-     * @return void
-     */
-    public function __construct(Client $client)
-    {
-        parent::__construct();
-
-        $this->client = $client;
-    }
 
     /**
      * Execute the console command.
@@ -63,21 +46,14 @@ class CronmonDiscover extends Command
                 'name' => config('app.name').' '.Str::after($event->command, '\'artisan\' '),
             ];
         })->map(function ($event) {
-            try {
-                $response = $this->client->post(
-                    $this->argument('api_url'),
-                    [
-                        \GuzzleHttp\RequestOptions::JSON => [
-                            'schedule' => $event->expression,
-                            'name' => $event->name,
-                            'api_key' => $this->argument('api_key'),
-                        ],
-                    ]
-                );
-            } catch (\GuzzleHttp\Exception\BadResponseException $e) {
-                $response = $e->getResponse();
+            $response = Http::post($this->argument('api_url'), [
+                'schedule' => $event->expression,
+                'name' => $event->name,
+                'api_key' => $this->argument('api_key'),
+            ]);
 
-                return '"'.$event->name.'" Failed : '.$response->getReasonPhrase();
+            if ($response->failed()) {
+                return '"'.$event->name.'" Failed : '.$response->reason();
             }
 
             return '"'.$event->name.'" Success';

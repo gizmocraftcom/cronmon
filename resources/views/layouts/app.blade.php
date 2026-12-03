@@ -11,8 +11,7 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
 
     <!-- Styles -->
-    <link href="{{ asset('css/animate.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/cronmon.css') }}" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     <!-- Scripts -->
@@ -21,7 +20,7 @@
     </script>
     @livewireStyles
 </head>
-<body class="bg-grey-lightest">
+<body class="bg-gray-50">
     <div id="app">
 
         @include('partials.navbar')
@@ -33,7 +32,6 @@
 
     </div>
 
-    <script src="{{ asset('/js/app.js') }}"></script>
     @livewireScripts
 </body>
 </html>

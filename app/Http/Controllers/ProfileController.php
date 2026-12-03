@@ -23,9 +23,10 @@ class ProfileController extends Controller
         $data = $this->validate($request, [
             'username' => ['required', Rule::unique('users')->ignore($request->user()->id)],
             'email' => ['required', 'email', Rule::unique('users')->ignore($request->user()->id)],
+            'is_silenced' => ['sometimes', 'boolean'],
         ]);
         $request->user()->fill($data);
-        if ($request->filled('new_api_key')) {
+        if ($request->boolean('new_api_key')) {
             $key = $request->user()->generateNewApiKey();
             session()->flash('success', $key);
         }

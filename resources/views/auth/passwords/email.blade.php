@@ -2,23 +2,23 @@
 
 <!-- Main Content -->
 @section('content')
-    <div class="columns">
-        <div class="column"></div>
-        <div class="column">
-            <h2 class="title is-2">Reset Password</h2>
+    <div class="flex">
+        <div class="flex-1"></div>
+        <div class="flex-1">
+            <h2 class="title text-2xl">Reset Password</h2>
             <form method="POST" action="{{ url('/password/email') }}">
                 {{ csrf_field() }}
                 <label>E-Mail Address</label>
-                <p class="control">
+                <p class="mb-2">
                     <input name="email" type="email" class="input" value="{{ old('email') }}" required>
                 </p>
-                <p class="control">
-                    <button type="submit" class="button is-primary is-outlined">
+                <p class="mb-2">
+                    <button type="submit" class="button">
                         Send Password Reset Link
                     </button>
                 </p>
             </form>
         </div>
-        <div class="column"></div>
+        <div class="flex-1"></div>
     </div>
 @endsection

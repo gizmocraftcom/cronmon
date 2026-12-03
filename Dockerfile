@@ -44,23 +44,19 @@ RUN chmod u+x /usr/local/bin/app-start /usr/local/bin/app-healthcheck
 CMD ["/usr/local/bin/app-start"]
 
 
-### Build JS/css assets
-FROM node:10 as frontend
+### Build JS/css assets (Vite + Tailwind; views are copied because Tailwind scans them for classes)
+FROM node:26-slim as frontend
 
-# workaround for mix.version() webpack bug
-RUN ln -s /home/node/public /public
+WORKDIR /app
 
-USER node
-WORKDIR /home/node
+COPY package*.json vite.config.js ./
+RUN npm ci
 
-RUN mkdir -p /home/node/public/css /home/node/public/js /home/node/resources
+COPY resources/js ./resources/js
+COPY resources/css ./resources/css
+COPY resources/views ./resources/views
 
-COPY --chown=node:node package*.json webpack.mix.js .babelrc* tailwind* /home/node/
-COPY --chown=node:node resources/js* /home/node/resources/js
-COPY --chown=node:node resources/css* /home/node/resources/css
-
-RUN npm install && \
-    npm run production && \
+RUN npm run build && \
     npm cache clean --force
 
 
@@ -79,8 +75,6 @@ RUN mkdir -p database/seeders database/factories
 
 COPY composer.* ./
 
-#- local path repositories referenced by composer.json (e.g. packages/guzzler)
-COPY packages ./packages
 
 RUN composer install \
     --no-interaction \
@@ -118,10 +112,7 @@ COPY docker/custom_php.ini /usr/local/etc/php/conf.d/custom_php.ini
 COPY --from=prod-composer /var/www/html/vendor /var/www/html/vendor
 
 #- Copy in our front-end assets
-RUN mkdir -p /var/www/html/public/js /var/www/html/public/css
-COPY --from=frontend /home/node/public/js /var/www/html/public/js
-COPY --from=frontend /home/node/public/css /var/www/html/public/css
-COPY --from=frontend /home/node/mix-manifest.json /var/www/html/mix-manifest.json
+COPY --from=frontend /app/public/build /var/www/html/public/build
 
 #- Copy in our code
 COPY . /var/www/html
@@ -135,10 +126,11 @@ RUN if grep -q horizon composer.json; then php /var/www/html/artisan horizon:pub
 #- Symlink the docker secret to the local .env so Laravel can see it
 RUN ln -sf /run/secrets/.env /var/www/html/.env
 
-#- Clean up and production-cache our apps settings/views/routing
+#- Clean up and production-cache our apps settings/views (routes are cached in
+#- app-start: Livewire 4 derives its endpoint prefix from APP_KEY, which only
+#- exists at runtime)
 RUN php /var/www/html/artisan storage:link && \
     php /var/www/html/artisan view:cache && \
-    php /var/www/html/artisan route:cache && \
     chown -R www-data:www-data storage bootstrap/cache
 
 #- Set up the default healthcheck

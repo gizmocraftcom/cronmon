@@ -3,14 +3,14 @@
             @if ($job->user)
                 <label class="title block">Owner</label>
                     <span class="inline-block relative w-1/3">
-                        <select name="user_id" class="block appearance-none w-full bg-white border border-grey-light hover:border-grey px-4 py-2 pr-8 rounded shadow leading-tight">
+                        <select name="user_id" class="block appearance-none w-full bg-white border border-gray-200 hover:border-gray-400 px-4 py-2 pr-8 rounded shadow leading-tight">
                             @foreach ($users as $user)
                                 <option value="{{{ $user->id }}}" @if ($job->user_id == $user->id) selected @endif>
                                     {{{ $user->username }}}
                                 </option>
                             @endforeach
                         </select>
-                  <div class="pointer-events-none absolute pin-y pin-r flex items-center px-2 text-grey-darker">
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-600">
                     <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                   </div>
                                     </span>
@@ -19,7 +19,7 @@
 </div>
 <div class="mb-8">
         <label class="title">Friendly name</label>
-        <p class="control">
+        <p class="mb-2">
             <input class="input" type="text" name="name" value="{{ old('name', $job->name) }}" placeholder="Just an easy way to identify the job" required>
         </p>
 </div>
@@ -28,21 +28,21 @@
         <div class="flex">
                 <input class="input" type="number" name="period" value="{{ old('period', $job->period) }}" min="1" required>
                 <span class="inline-block relative w-64">
-                    <select name="period_units" class="block appearance-none w-full bg-white border border-grey-light hover:border-grey px-4 py-2 pr-8 rounded shadow leading-tight">
+                    <select name="period_units" class="block appearance-none w-full bg-white border border-gray-200 hover:border-gray-400 px-4 py-2 pr-8 rounded shadow leading-tight">
                         @foreach ($job->units as $uName => $uTitle)
                             <option value="{{ $uName }}" @if ($job->period_units == $uName) selected @endif>
                                 {{ $uTitle }}
                             </option>
                         @endforeach
                     </select>
-                                      <div class="pointer-events-none absolute pin-y pin-r flex items-center px-2 text-grey-darker">
+                                      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-600">
                     <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                   </div>
                 </span>
         </div>
         <div class="mt-2">
-            <label class="title"><span class="text-grey-dark font-black">OR</span> use a cron expression (this takes precedence over the above if set)</label>
-            <p class="control">
+            <label class="title"><span class="text-gray-500 font-black">OR</span> use a cron expression (this takes precedence over the above if set)</label>
+            <p class="mb-2">
                 <input class="input" type="text" name="cron_schedule" value="{{ old('cron_schedule', $job->cron_schedule) }}" placeholder="Eg, */15 * * * *">
             </p>
         </div>
@@ -55,14 +55,14 @@
             <div class="flex">
                 <input class="input" type="number" name="grace" value="{{ old('grace', $job->grace) }}" min="1" required>
                 <span class="inline-block relative w-64">
-                    <select name="grace_units" class="block appearance-none w-full bg-white border border-grey-light hover:border-grey px-4 py-2 pr-8 rounded shadow leading-tight">
+                    <select name="grace_units" class="block appearance-none w-full bg-white border border-gray-200 hover:border-gray-400 px-4 py-2 pr-8 rounded shadow leading-tight">
                         @foreach ($job->units as $uName => $uTitle)
                             <option value="{{ $uName }}" @if ($job->grace_units == $uName) selected @endif>
                                 {{ $uTitle }}
                             </option>
                         @endforeach
                     </select>
-                                  <div class="pointer-events-none absolute pin-y pin-r flex items-center px-2 text-grey-darker">
+                                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-600">
                     <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                   </div>
                 </span>
@@ -70,7 +70,7 @@
 </div>
 <div class="mb-8">
         <label class="title">Email address to alert (Leave blank to use your own. You can use a comma-seperated list if you want)</label>
-        <p class="control">
+        <p class="mb-2">
             <input class="input" type="text" name="email" value="{{ old('email', $job->email) }}" placeholder="{{ Auth::user()->email }}">
         </p>
 </div>
@@ -81,7 +81,7 @@
 <div class="mb-8">
         <label class="title block">Team</label>
             <span class="inline-block relative w-1/3">
-                <select name="team_id" class="block appearance-none w-full bg-white border border-grey-light hover:border-grey px-4 py-2 pr-8 rounded shadow leading-tight">
+                <select name="team_id" class="block appearance-none w-full bg-white border border-gray-200 hover:border-gray-400 px-4 py-2 pr-8 rounded shadow leading-tight">
                     <option value="-1">None</option>
                     @foreach (Auth::user()->teams as $team)
                         <option value="{{ $team->id }}" @if ($job->team_id == $team->id) selected @endif>
@@ -89,14 +89,14 @@
                         </option>
                     @endforeach
                 </select>
-                  <div class="pointer-events-none absolute pin-y pin-r flex items-center px-2 text-grey-darker">
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-600">
                     <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                   </div>
             </span>
 </div>
 <div class="mb-8">
         <label class="title">Notes</label>
-            <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-grey-darker leading-tight" name="notes">{{ $job->notes }}</textarea>
+            <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-600 leading-tight" name="notes">{{ $job->notes }}</textarea>
 </div>
 <div class="mb-8">
             <label class="title">
@@ -105,7 +105,7 @@
                 Alarm Silenced
             </label>
         <br />
-        <p class="control">
+        <p class="mb-2">
             <label class="title">
                 <input type="hidden" name="is_logging" value="0">
                 <input type="checkbox" name="is_logging" value="1" @if ($job->is_logging) checked @endif>

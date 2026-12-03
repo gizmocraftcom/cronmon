@@ -3,30 +3,30 @@
 @section('content')
 <div class="bg-white shadow p-8">
 
-    <h2 class="text-orange-dark font-light flex justify-between mb-8 bg-orange-lightest -mx-8 -mt-8">
+    <h2 class="text-orange-600 font-light flex justify-between mb-8 bg-orange-50 -mx-8 -mt-8">
         <span class="flex-1 p-4">
             Template details
         </span>
         <span class="flex-1 p-4 text-right text-base">
-            <a class="hover:bg-orange hover:text-white focus:bg-orange border border-orange text-orange-dark font-bold py-2 px-4 rounded" href="{{{ route('template.edit', $template->id) }}}">Edit template</a>
+            <a class="hover:bg-orange-500 hover:text-white focus:bg-orange-500 border border-orange-500 text-orange-600 font-bold py-2 px-4 rounded" href="{{{ route('template.edit', $template->id) }}}">Edit template</a>
         </span>
     </h2>
     <div class="md:flex justify-between mb-4">
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Template name
             </h3>
-            <p class="subtitle">
+            <p class="text-gray-500 text-lg font-light">
                 {{ $template->name }}
             </p>
         </div>
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Owner
             </h3>
             <p class="">
                 @if (Auth::user()->is_admin)
-                    <a class="text-orange-dark" href="{{{ route('user.show', $template->user->id) }}}">
+                    <a class="text-orange-600" href="{{{ route('user.show', $template->user->id) }}}">
                         {{ $template->user->username }}
                     </a>
                 @else
@@ -35,39 +35,39 @@
             </p>
         </div>
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Created
             </h3>
-            <p class="subtitle">
+            <p class="text-gray-500 text-lg font-light">
                 {{ $template->created_at->format('d/m/Y H:i') }}
             </p>
         </div>
     </div>
     <div class="md:flex justify-between mb-4">
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Schedule
             </h3>
-            <p class="subtitle">
+            <p class="text-gray-500 text-lg font-light">
                 {{ $template->getSchedule() }}
             </p>
         </div>
         <div class="flex-1 p-4"></div>
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Grace
             </h3>
-            <p class="subtitle">
+            <p class="text-gray-500 text-lg font-light">
                 {{ $template->grace }} {{ $template->humanGraceUnits() }}
             </p>
         </div>
     </div>
     <div class="md:flex justify-between mb-4">
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Alert goes to
             </h3>
-            <p class="subtitle">
+            <p class="text-gray-500 text-lg font-light">
                 {{ $template->getEmail() }}
                 @if ($template->fallback_email)
                     <br>(fallback of {{ $template->fallback_email }})
@@ -75,10 +75,10 @@
             </p>
         </div>
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Team
             </h3>
-            <p class="subtitle">
+            <p class="text-gray-500 text-lg font-light">
                 @if ($template->team_id)
                     <a href="{{{ route('team.show', $template->team_id) }}}">
                         {{ $template->getTeamName() }}
@@ -89,20 +89,20 @@
             </p>
         </div>
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 Notes
             </h3>
-            <p class="subtitle">
+            <p class="text-gray-500 text-lg font-light">
                 {{ $template->notes }}
             </p>
         </div>
     </div>
     <div class="md:flex justify-between mb-4">
         <div class="flex-1 p-4">
-            <h3 class="text-grey-dark text-xl font-light mb-2">
+            <h3 class="text-gray-500 text-xl font-light mb-2">
                 URI
             </h3>
-            <p class="subtitle">{{ $template->uri() }}</p>
+            <p class="text-gray-500 text-lg font-light">{{ $template->uri() }}</p>
             <p>
                 Bash : <code>curl -X POST {{ $template->uri() }}</code>
             </p>

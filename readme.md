@@ -75,6 +75,12 @@ php artisan cronmon:createadmin username your-email@whatever.com
 ```
 You should be sent a password reset link by email which will let you set a password and log in.
 
+## Front-end assets
+
+The CSS and JavaScript are built with Vite.  Install the dependencies with `npm ci`, then use `npm run dev` for a development server or `npm run build` to produce the production assets in `public/build`.
+
+Font Awesome Free (currently major version 7) is installed from npm as `@fortawesome/fontawesome-free`.  It is imported in `resources/css/app.css` (`fontawesome.css`, `solid.css` and `regular.css`), and `npm run build` emits the CSS and the woff2 font files into `public/build` (the fonts go in `public/build/assets`).
+
 ## Production Docker
 
 You should be able to run this inside swarm/kubernetes without too much problem.  There is an example stack file for Docker swarm as `prod-stack.yml`.  To go through the steps manually :

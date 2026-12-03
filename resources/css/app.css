@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/fontawesome.css";
+@import "@fortawesome/fontawesome-free/css/solid.css";
+@import "@fortawesome/fontawesome-free/css/regular.css";
+
+@source "../views";
+
+@theme {
+  /* Tailwind 0.6 palette carried forward verbatim under v4 numeric names. */
+  --color-black: #22292f;
+
+  --color-gray-50: #f8fafc;  /* grey-lightest */
+  --color-gray-100: #f1f5f8; /* grey-lighter */
+  --color-gray-200: #dae1e7; /* grey-light */
+  --color-gray-400: #b8c2cc; /* grey */
+  --color-gray-500: #8795a1; /* grey-dark */
+  --color-gray-600: #606f7b; /* grey-darker */
+  --color-gray-800: #3d4852; /* grey-darkest */
+
+  --color-orange-50: #fff5eb;  /* orange-lightest */
+  --color-orange-100: #fcd9b6; /* orange-lighter */
+  --color-orange-300: #faad63; /* orange-light */
+  --color-orange-500: #f6993f; /* orange */
+  --color-orange-600: #de751f; /* orange-dark */
+  --color-orange-800: #613b1f; /* orange-darker */
+  --color-orange-900: #462a16; /* orange-darkest */
+
+  --color-red-50: #fcebea;  /* red-lightest */
+  --color-red-100: #f9acaa; /* red-lighter */
+  --color-red-300: #ef5753; /* red-light */
+  --color-red-500: #e3342f; /* red */
+  --color-red-600: #cc1f1a; /* red-dark */
+  --color-red-800: #621b18; /* red-darker */
+  --color-red-900: #3b0d0c; /* red-darkest */
+
+  /* Tailwind 0.6 screens; `container` uses these. */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --shadow: 0 2px 4px 0 rgb(0 0 0 / 0.1);
+
+  --font-sans: system-ui, BlinkMacSystemFont, -apple-system, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans",
+    "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  /* Tailwind 0.6 default border colour was grey-light; v4 uses currentColor. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200);
+  }
+
+  a {
+    text-decoration-line: none;
+  }
+}
+
+@layer components {
+  .label {
+    @apply block text-gray-600 text-sm font-bold mb-2;
+  }
+  .title {
+    @apply text-gray-500 text-lg font-light;
+  }
+  .input {
+    @apply shadow appearance-none border rounded w-full py-2 px-3 text-gray-600 leading-tight;
+  }
+  .input:focus {
+    @apply border-orange-600;
+  }
+  .button {
+    @apply border border-orange-500 text-orange-600 font-bold py-2 px-4 rounded;
+  }
+  .button:hover {
+    @apply bg-orange-500 text-white;
+  }
+  .button:focus {
+    @apply bg-orange-500;
+  }
+  .button-danger {
+    @apply border border-red-500 text-red-600 font-bold py-2 px-4 rounded;
+  }
+  .button-danger:hover {
+    @apply bg-red-500 text-white;
+  }
+  .button-danger:focus {
+    @apply bg-red-500;
+  }
+
+  /* Data tables: wrap in .table-wrap so wide tables scroll on small screens. */
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left;
+  }
+  .data-table th {
+    @apply p-4 font-semibold border-b-2 border-orange-500 whitespace-nowrap;
+  }
+  .data-table td {
+    @apply p-4 align-top;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-gray-50;
+  }
+}
+
+/* Bell animations, ported from animate.css 3.5.1 (MIT, Daniel Eden). */
+@keyframes flip {
+  from { transform: perspective(400px) rotate3d(0, 1, 0, -360deg); animation-timing-function: ease-out; }
+  40% { transform: perspective(400px) translate3d(0, 0, 150px) rotate3d(0, 1, 0, -190deg); animation-timing-function: ease-out; }
+  50% { transform: perspective(400px) translate3d(0, 0, 150px) rotate3d(0, 1, 0, -170deg); animation-timing-function: ease-in; }
+  80% { transform: perspective(400px) scale3d(.95, .95, .95); animation-timing-function: ease-in; }
+  to { transform: perspective(400px); animation-timing-function: ease-in; }
+}
+@keyframes tada {
+  from, to { transform: scale3d(1, 1, 1); }
+  10%, 20% { transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg); }
+  30%, 50%, 70%, 90% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg); }
+  40%, 60%, 80% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg); }
+}
+@layer components {
+  .animated { animation-duration: 1s; animation-fill-mode: both; }
+  .animated.infinite { animation-iteration-count: infinite; }
+  .animated.flip { backface-visibility: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .animated.flip { animation-name: flip; }
+    .animated.tada { animation-name: tada; }
+  }
+}

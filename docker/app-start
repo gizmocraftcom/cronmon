@@ -18,6 +18,10 @@ do
 done
 
 php /var/www/html/artisan config:cache
+# Cache routes at runtime: Livewire 4 derives its endpoint prefix from APP_KEY
+if [ "$role" != "test" ]; then
+    php /var/www/html/artisan route:cache
+fi
 
 if [ "$role" = "app" ]; then
 

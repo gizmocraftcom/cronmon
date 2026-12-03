@@ -44,23 +44,19 @@ RUN chmod u+x /usr/local/bin/app-start /usr/local/bin/app-healthcheck
 CMD ["/usr/local/bin/app-start"]
 
 
-### Build JS/css assets
-FROM node:10 as frontend
+### Build JS/css assets (Vite + Tailwind; views are copied because Tailwind scans them for classes)
+FROM node:26-slim as frontend
 
-# workaround for mix.version() webpack bug
-RUN ln -s /home/node/public /public
+WORKDIR /app
 
-USER node
-WORKDIR /home/node
+COPY package*.json vite.config.js ./
+RUN npm ci
 
-RUN mkdir -p /home/node/public/css /home/node/public/js /home/node/resources
+COPY resources/js ./resources/js
+COPY resources/css ./resources/css
+COPY resources/views ./resources/views
 
-COPY --chown=node:node package*.json webpack.mix.js .babelrc* tailwind* /home/node/
-COPY --chown=node:node resources/js* /home/node/resources/js
-COPY --chown=node:node resources/css* /home/node/resources/css
-
-RUN npm install && \
-    npm run production && \
+RUN npm run build && \
     npm cache clean --force
 
 
@@ -116,10 +112,7 @@ COPY docker/custom_php.ini /usr/local/etc/php/conf.d/custom_php.ini
 COPY --from=prod-composer /var/www/html/vendor /var/www/html/vendor
 
 #- Copy in our front-end assets
-RUN mkdir -p /var/www/html/public/js /var/www/html/public/css
-COPY --from=frontend /home/node/public/js /var/www/html/public/js
-COPY --from=frontend /home/node/public/css /var/www/html/public/css
-COPY --from=frontend /home/node/mix-manifest.json /var/www/html/mix-manifest.json
+COPY --from=frontend /app/public/build /var/www/html/public/build
 
 #- Copy in our code
 COPY . /var/www/html

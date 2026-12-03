@@ -19,7 +19,7 @@
         </tr>
     </thead>
     <tbody>
-    @foreach ($this->jobs as $job)
+    @forelse ($this->jobs as $job)
         @php($row = $job->toArray())
         <tr wire:key="job-{{ $job->id }}">
             <td class="text-orange-800">
@@ -57,7 +57,13 @@
                 <td class="text-orange-800">{{ $row['uri'] }}</td>
             @endif
         </tr>
-    @endforeach
+    @empty
+        <tr>
+            <td colspan="{{ $admin ? 6 : 5 }}" class="text-gray-500 italic">
+                {{ $filter === '' ? 'No jobs yet.' : 'No jobs match "'.$filter.'".' }}
+            </td>
+        </tr>
+    @endforelse
     </tbody>
 </table>
 </div>

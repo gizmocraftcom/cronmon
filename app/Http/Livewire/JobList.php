@@ -5,6 +5,7 @@ namespace App\Http\Livewire;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -76,8 +77,16 @@ class JobList extends Component
     #[Computed]
     public function jobs(): Collection
     {
-        return $this->baseJobs()
-            ->filter(fn ($job) => str_contains($job->name, $this->filter))
+        $needle = trim($this->filter);
+        $jobs = $this->baseJobs();
+
+        if ($needle === '') {
+            return $jobs->values();
+        }
+
+        // Case-insensitive substring match on the job name, like the template filter (SQL LIKE).
+        return $jobs
+            ->filter(fn ($job) => Str::contains($job->name, $needle, ignoreCase: true))
             ->values();
     }
 

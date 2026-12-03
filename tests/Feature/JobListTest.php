@@ -70,7 +70,7 @@ class JobListTest extends TestCase
     }
 
     #[Test]
-    public function the_filter_is_case_sensitive_and_matches_the_name_only()
+    public function the_filter_ignores_case_and_matches_the_name_only()
     {
         $admin = User::factory()->create(['is_admin' => true]);
         $owner = User::factory()->create(['username' => 'zebraowner']);
@@ -78,13 +78,38 @@ class JobListTest extends TestCase
 
         Livewire::actingAs($admin)->test(JobList::class, ['source' => 'all'])
             ->set('filter', 'nightly')
-            ->assertDontSee('Nightly backup')
+            ->assertSee('Nightly backup')
+            ->set('filter', '  BACKUP ')
+            ->assertSee('Nightly backup')
             ->set('filter', 'zebraowner')
             ->assertDontSee('Nightly backup')
             ->set('filter', '5 4 * * *')
             ->assertDontSee('Nightly backup')
             ->set('filter', 'Nightly')
             ->assertSee('Nightly backup');
+    }
+
+    #[Test]
+    public function an_empty_result_shows_a_message_instead_of_an_empty_table()
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->job($admin, 'Nightly backup');
+
+        Livewire::actingAs($admin)->test(JobList::class, ['source' => 'all'])
+            ->assertDontSee('No jobs match')
+            ->set('filter', '<b>nothing</b>')
+            ->assertSee('No jobs match "<b>nothing</b>".')
+            ->assertDontSeeHtml('<b>nothing</b>')
+            ->assertDontSee('Nightly backup');
+    }
+
+    #[Test]
+    public function a_user_without_jobs_sees_that_there_are_none()
+    {
+        $user = User::factory()->create();
+
+        Livewire::actingAs($user)->test(JobList::class, ['source' => 'mine'])
+            ->assertSee('No jobs yet.');
     }
 
     #[Test]

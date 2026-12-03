@@ -9,3 +9,5 @@ Homestead.yaml
 .phpunit.result.cache
 
 /public/build
+/public/vendor/livewire
+/public/vendor/horizon

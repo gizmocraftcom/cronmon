@@ -1,6 +1,6 @@
 # This section contains your application metadata.
 # Version of the application
-version: 2.0.1
+version: 4.0
 # Name of the application
 name: cronmon
 # A short description of the application
@@ -30,7 +30,6 @@ x-env:
     DB_PASSWORD: ${DB_PASSWORD}
     BROADCAST_DRIVER: ${BROADCAST_DRIVER}
     CACHE_DRIVER: ${CACHE_DRIVER}
-    SESSION_DRIVER: ${SESSION_DRIVER}
     APP_ENV: ${APP_ENV}
     APP_KEY: ${APP_KEY}
     APP_DEBUG: ${APP_DEBUG}
@@ -44,7 +43,7 @@ x-env:
 
 services:
   app:
-    image: ohffs/cronmon:2.0.1
+    image: cronmon:4.0
     environment:
       CONTAINER_ROLE: app
       <<: *default-env
@@ -52,14 +51,14 @@ services:
       - "${APP_PORT}:80"
     build:
       context: .
-      target: dev
+      target: prod
     depends_on:
       - redis
       - mysql
       - mailhog
 
   scheduler:
-    image: ohffs/cronmon:2.0.1
+    image: cronmon:4.0
     environment:
       CONTAINER_ROLE: scheduler
       <<: *default-env
@@ -67,7 +66,7 @@ services:
       - app
 
   queue:
-    image: ohffs/cronmon:2.0.1
+    image: cronmon:4.0
     environment:
       CONTAINER_ROLE: queue
       <<: *default-env
@@ -75,7 +74,7 @@ services:
       - app
 
   migrations:
-    image: ohffs/cronmon:2.0.1
+    image: cronmon:4.0
     environment:
       CONTAINER_ROLE: migrations
       <<: *default-env

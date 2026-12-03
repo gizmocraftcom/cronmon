@@ -72,7 +72,8 @@ class Cronjob extends Model
 
     public static function makeNew($data)
     {
-        if ($data['team_id'] == -1) {
+        // No team (missing, empty or the form's "None" option, -1) means a personal job.
+        if (! isset($data['team_id']) || $data['team_id'] == -1) {
             $data['team_id'] = null;
         }
         $job = new static($data);
@@ -290,7 +291,8 @@ class Cronjob extends Model
 
     public function updateFromForm($data)
     {
-        if ($data['team_id'] == -1) {
+        // A missing team_id leaves the team unchanged; the form's "None" option (-1) clears it.
+        if (array_key_exists('team_id', $data) && $data['team_id'] == -1) {
             $data['team_id'] = null;
         }
         $this->fill($data);

@@ -41,6 +41,29 @@ class JobTest extends TestCase
     }
 
     #[Test]
+    public function a_job_submitted_without_a_team_is_personal_and_an_update_without_a_team_keeps_it()
+    {
+        $user = User::factory()->create();
+        $team = \App\Models\Team::factory()->create();
+        $team->members()->attach($user->id);
+
+        $data = $this->formData(['name' => 'NO-TEAM-FIELD']);
+        unset($data['team_id']);
+
+        $this->actingAs($user)->post(route('job.store'), $data)
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('home'));
+        $job = Cronjob::where('name', 'NO-TEAM-FIELD')->firstOrFail();
+        $this->assertNull($job->team_id);
+
+        $job->update(['team_id' => $team->id]);
+        $this->actingAs($user)->post(route('job.update', $job->id), $data)
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('home'));
+        $this->assertSame($team->id, $job->fresh()?->team_id);
+    }
+
+    #[Test]
     public function a_user_can_see_their_jobs()
     {
         $user = User::factory()->create();

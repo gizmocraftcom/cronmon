@@ -26,6 +26,8 @@ pipelines:
           - apt-get update -qq
           - apt-get install -y -qq git unzip curl libzip-dev libicu-dev libonig-dev
           - docker-php-ext-install -j"$(nproc)" pdo_mysql zip bcmath intl pcntl
+          # php:8.6 images no longer compile mbstring in
+          - php -m | grep -qix mbstring || docker-php-ext-install mbstring
           - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
           - export COMPOSER_CACHE_DIR="$HOME/.composer/cache"
           - export COMPOSER_ALLOW_SUPERUSER=1
@@ -58,6 +60,8 @@ pipelines:
           - apt-get update -qq
           - apt-get install -y -qq git unzip curl libzip-dev libicu-dev libonig-dev
           - docker-php-ext-install -j"$(nproc)" pdo_mysql zip bcmath intl pcntl
+          # php:8.6 images no longer compile mbstring in
+          - php -m | grep -qix mbstring || docker-php-ext-install mbstring
           - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
           - export COMPOSER_CACHE_DIR="$HOME/.composer/cache"
           - export COMPOSER_ALLOW_SUPERUSER=1

@@ -11,14 +11,21 @@ ENV COMPOSER_HOME=/tmp/composer
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         git unzip curl netcat-openbsd ldap-utils \
-        libldap2-dev libzip-dev libicu-dev && \
+        libldap2-dev libzip-dev libicu-dev libonig-dev && \
     rm -rf /var/lib/apt/lists/*
 
-#- php extensions (opcache is built into PHP core since 8.5, so it is not installed separately)
-RUN docker-php-ext-configure ldap --with-libdir=lib/$(dpkg-architecture -q DEB_BUILD_MULTIARCH) && \
-    docker-php-ext-install -j$(nproc) pdo_mysql ldap zip bcmath intl pcntl && \
-    pecl install redis-6.3.0 && \
-    docker-php-ext-enable redis
+#- php extensions (opcache is built into PHP core since 8.5, so it is not installed separately.
+#  mbstring is installed only when missing, because php:8.6 images no longer compile it in.
+#  php:8.6 images no longer ship pecl, so phpredis is built from its PECL source tarball.
+#  phpredis 6.3.0 does not compile on PHP 8.6, so 8.6 builds use 6.4.0RC2 until 6.4.0 is stable)
+RUN docker-php-source extract && \
+    REDIS_VERSION=$(php -r "echo PHP_VERSION_ID >= 80600 ? \"6.4.0RC2\" : \"6.3.0\";") && \
+    mkdir -p /usr/src/php/ext/redis && \
+    curl -fsSL "https://pecl.php.net/get/redis-${REDIS_VERSION}.tgz" | tar -xz -C /usr/src/php/ext/redis --strip-components=1 && \
+    docker-php-ext-configure ldap --with-libdir=lib/$(dpkg-architecture -q DEB_BUILD_MULTIARCH) && \
+    docker-php-ext-install -j$(nproc) pdo_mysql ldap zip bcmath intl pcntl redis && \
+    (php -m | grep -qix mbstring || docker-php-ext-install mbstring) && \
+    docker-php-source delete
 
 #- apache: mod_rewrite and the laravel public dir as document root
 RUN a2enmod rewrite && \

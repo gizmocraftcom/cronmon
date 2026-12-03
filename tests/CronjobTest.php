@@ -4,6 +4,7 @@
 
 namespace Tests;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use App\Models\Cronjob;
 use App\Notifications\JobHasGoneAwol;
@@ -65,6 +66,7 @@ class CronjobTest extends TestCase
     #[Test]
     public function a_job_with_a_cron_schedule_uses_that_in_priority_over_manual_settings()
     {
+        $this->travelTo(Carbon::parse('2024-01-01 12:07:30', 'UTC'));
         $user = User::factory()->create();
         // job should run every 15 minutes using the cron schedule, but every 2hrs by the manual settings
         $job = $this->createRunningJob($user, [
@@ -86,18 +88,50 @@ class CronjobTest extends TestCase
 
     public function test_it_knows_if_it_has_gone_awol_using_a_cron_expression()
     {
+        $this->travelTo(Carbon::parse('2024-01-01 12:07:30', 'UTC'));
         $user = User::factory()->create();
         // job with a cron expression that should run every 15 minutes
-        $job = $this->createRunningJob($user, ['cron_expression' => '*/15 * * * *', 'last_run' => now()->subMinutes(14)]);
+        $job = $this->createRunningJob($user, ['cron_schedule' => '*/15 * * * *', 'last_run' => now()->subMinutes(14)]);
 
         $result = $job->isAwol();
 
         $this->assertFalse($result);
 
         // job with a cron expression that should run every 15 minutes
-        $job = $this->createAwolJob($user, ['cron_expression' => '*/15 * * * *', 'last_run' => now()->subMinutes(16)]);
+        $job = $this->createAwolJob($user, ['cron_schedule' => '*/15 * * * *', 'last_run' => now()->subMinutes(16)]);
         $result = $job->isAwol();
         $this->assertTrue($result);
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function everyFifteenMinutesClockProvider(): array
+    {
+        return [
+            'on the scheduled minute :00' => ['2024-01-01 12:00:30'],
+            'between runs :07' => ['2024-01-01 12:07:30'],
+            'on the scheduled minute :15' => ['2024-01-01 12:15:30'],
+            'just after a run :16' => ['2024-01-01 12:16:30'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('everyFifteenMinutesClockProvider')]
+    public function a_quarter_hourly_cron_job_uses_the_real_period_at_any_minute(string $frozenAt)
+    {
+        $this->travelTo(Carbon::parse($frozenAt, 'UTC'));
+        $user = User::factory()->create();
+        $data = ['cron_schedule' => '*/15 * * * *', 'grace' => 1, 'grace_units' => 'minute'];
+
+        $running = $this->createRunningJob($user, $data + ['last_run' => now()->subMinutes(14)]);
+        $this->assertFalse($running->isAwol());
+
+        // 17 minutes is beyond the 15 minute period plus 1 minute grace
+        $awol = $this->createRunningJob($user, $data + ['last_run' => now()->subMinutes(17)]);
+        $awol->last_run = now()->subMinutes(17);
+        $awol->save();
+        $this->assertTrue($awol->fresh()->isAwol());
     }
 
     public function test_working_jobs_dont_send_notifications()

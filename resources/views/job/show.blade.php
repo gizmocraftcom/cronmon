@@ -6,13 +6,7 @@
     <h2 class="text-orange-600 font-light flex justify-between mb-8 bg-orange-50 -mx-8 -mt-8">
         <span class="flex-1 p-4">
             Job details
-            @if ($job->isAwol())
-                @if ($job->is_silenced)
-                    <i class="fa-regular fa-bell animated infinite tada" title="Awol - silenced"></i>
-                @else
-                    <i class="fa-solid fa-bell animated infinite tada" title="Awol - alerting"></i>
-                @endif
-            @endif
+            <x-job-status class="ml-2 align-middle" :awol="$job->isAwol()" :silenced="(bool) $job->is_silenced" />
         </span>
         <span class="flex-1 p-4 text-right text-base">
             <a class="hover:bg-orange-500 hover:text-white focus:bg-orange-500 border border-orange-500 text-orange-600 font-bold py-2 px-4 rounded" href="{{{ route('job.edit', $job->id) }}}">Edit job</a>

@@ -65,13 +65,14 @@ class BuildAssetsTest extends TestCase
     }
 
     #[Test]
-    public function built_css_contains_bell_animation_rules(): void
+    public function built_css_contains_the_job_status_badge_styles(): void
     {
         [, $css] = $this->builtAssets();
 
-        $this->assertStringContainsString('.animated.flip', $css);
-        $this->assertStringContainsString('.animated.tada', $css);
-        $this->assertStringContainsString('@keyframes flip', $css);
-        $this->assertStringContainsString('@keyframes tada', $css);
+        foreach (['.fa-circle-check', '.fa-bell-slash', '.fa-triangle-exclamation', '.bg-green-50', '.bg-red-50', 'motion-safe\\:animate-pulse', '@keyframes pulse', 'prefers-reduced-motion'] as $needle) {
+            $this->assertStringContainsString($needle, $css);
+        }
+        $this->assertStringNotContainsString('@keyframes flip', $css);
+        $this->assertStringNotContainsString('@keyframes tada', $css);
     }
 }

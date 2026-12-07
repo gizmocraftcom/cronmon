@@ -69,7 +69,7 @@ class BuildAssetsTest extends TestCase
     {
         [, $css] = $this->builtAssets();
 
-        foreach (['.fa-circle-check', '.fa-bell-slash', '.fa-triangle-exclamation', '.bg-green-50', '.bg-red-50', '.animate-pulse', 'prefers-reduced-motion'] as $needle) {
+        foreach (['.fa-circle-check', '.fa-bell-slash', '.fa-triangle-exclamation', '.bg-green-50', '.bg-red-50', 'motion-safe\\:animate-pulse', '@keyframes pulse', 'prefers-reduced-motion'] as $needle) {
             $this->assertStringContainsString($needle, $css);
         }
         $this->assertStringNotContainsString('@keyframes flip', $css);

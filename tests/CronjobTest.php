@@ -294,18 +294,20 @@ class CronjobTest extends TestCase
     {
         $user = User::factory()->create();
         $job = $this->createAwolJob($user);
-        $pings = Ping::factory()->count(200)->create(['cronjob_id' => $job->id]);
-        $lastPing = $job->pings()->latest('created_at')->first();
+        $pings = Ping::factory()->count(200)->create(['cronjob_id' => $job->id, 'created_at' => now()->startOfSecond()]);
+        // All pings share one timestamp (as they do when a job pings in a burst), so ordering must not depend on ties.
+        $lastPing = $job->pings()->latest('created_at')->latest('id')->first();
 
         // check the count matches
         $this->assertEquals(200, $job->pings()->count());
         $job->truncatePings(100);
         $job->load('pings'); // refresh the db data
         $this->assertEquals(100, $job->pings()->count());
+        $this->assertEquals($pings->pluck('id')->sortDesc()->take(100)->values()->all(), $job->pings()->orderByDesc('id')->pluck('id')->all());
 
         // and double-check the last ping originally added to the table is still there
         // (just in case we are truncating the wrong rows)
-        $this->assertEquals($lastPing->id, $job->pings()->latest('created_at')->first()->id);
+        $this->assertEquals($lastPing->id, $job->pings()->latest('created_at')->latest('id')->first()->id);
     }
 
     public function test_pings_can_be_disabled()

@@ -86,7 +86,7 @@ class Cronjob extends Model
 
     public function getRecentPings()
     {
-        return $this->pings()->latest('created_at')->take(20)->get();
+        return $this->pings()->latest('created_at')->latest('id')->take(20)->get();
     }
 
     public function isAwol()
@@ -306,7 +306,7 @@ class Cronjob extends Model
 
     public function truncatePings($numberToKeep = 100)
     {
-        $keepPings = $this->pings()->latest('created_at')->take($numberToKeep)->pluck('id')->toArray();
+        $keepPings = $this->pings()->latest('created_at')->latest('id')->take($numberToKeep)->pluck('id')->toArray();
         $this->pings()->whereNotIn('id', $keepPings)->delete();
     }
 

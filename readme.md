@@ -1,5 +1,11 @@
 # Cronmon
 
+[![CI](https://github.com/gizmocraftcom/cronmon/actions/workflows/ci.yml/badge.svg)](https://github.com/gizmocraftcom/cronmon/actions/workflows/ci.yml)
+
+> This is a maintained fork of [ohnotnow/cronmon](https://github.com/ohnotnow/cronmon) by Billy (archived upstream).
+> Since the fork it runs on PHP 8.5/8.6 and Laravel 13, with a Tailwind CSS 4 / Vite / Livewire 4 front-end and a
+> number of security and bug fixes. See the [tags](https://github.com/gizmocraftcom/cronmon/tags) for versions.
+
 A PHP web app to monitor & alert cron jobs using a simple http api.  It allows users to create job entries
 with given periods and grace windows.  Then their scheduled tasks can do a simple HTTP GET to the
 unique URI generated each time they run.  If a job doesn't call in within the given grace window
@@ -32,7 +38,8 @@ You can create 'templates' for jobs and then use those to create a new job via a
 
 ## Requirements
 
-See the [Laravel requirements](https://laravel.com/docs/7.0/installation#server-requirements) page.  You also
+PHP 8.5 or newer (8.6 is supported) and Node.js (current LTS) to build the front-end assets.  See the
+[Laravel requirements](https://laravel.com/docs/13.x/deployment#server-requirements) for the PHP extensions.  You also
 need a valid mail server to send the alerts.  You will probably need an SQL server - although you
 can use SQLite if you have a small install.
 
@@ -44,7 +51,7 @@ If you have docker available you _should_ be able to run :
 export CRONMON_ADMIN_USERNAME=whatever
 export CRONMON_ADMIN_EMAIL=whatever@example.com
 export CRONMON_ADMIN_PASSWORD=mysecretpassword
-docker-compose up
+docker compose up --build
 ```
 
 Then the test app will be available at http://localhost:3000/ and all email is redirected to a copy of [Mailhog](https://github.com/mailhog/MailHog) running at http://localhost:3025/.
@@ -57,6 +64,8 @@ Clone the repository into a new folder.  Then in the new directory run :
 cp .env.example .env
 composer install
 php artisan key:generate
+npm ci
+npm run build
 ```
 If you don't have composer already then you can download it from https://getcomposer.org/ .
 
@@ -83,11 +92,10 @@ Font Awesome Free (currently major version 7) is installed from npm as `@fortawe
 
 You should be able to run this inside swarm/kubernetes without too much problem.  There is an example stack file for Docker swarm as `prod-stack.yml`.  To go through the steps manually :
 ```
-export PHP_VERSION=7.3
 export IMAGE_NAME=cronmon
 export DOTENV_NAME=cronmon-dotenv-1
 cat .env | docker secret create ${DOTENV_NAME} -
-docker build --target=prod -t $IMAGE_NAME .
+docker build --target=prod -t $IMAGE_NAME .   # PHP 8.5 by default, or add --build-arg PHP_VERSION=8.6
 docker stack deploy -c prod-stack.yml cronmon
 ```
 If you want to automatically create the initial admin user you can either use environment variables or secrets.  The enviroment variables it looks for are :
@@ -111,7 +119,9 @@ CRONMON_ADMIN_PASSWORD_FILE=/run/secrets/cronmon_password_1
 If you haved pulled down an updated version (by eg, `git pull origin master`) then you probably want to run :
 
 ```
-composer update
+composer install
+npm ci
+npm run build
 php artisan config:clear
 php artisan cache:clear
 php artisan view:clear
@@ -129,9 +139,9 @@ php artisan cronmon:checkjobs
 (Tip: if you're just testing things out you can set your .env 'MAIL_DRIVER=log' - then the email is written to 'storage/logs/laravel.log' rather than via smtp)
 
 In production you can set up a cron job to call laravel's scheduler which will then call the cronmon:checkjobs command
-itself.  See the [laravel docs](https://laravel.com/docs/5.3/scheduling) for instructions.  By default the
-checks are run every five minutes.  If you want to change that then edit `app/Console/Kernel.php` in the schedule()
-method.  Again the laravel docs have some guidence for what you can do.
+itself.  See the [laravel docs](https://laravel.com/docs/13.x/scheduling) for instructions.  By default the
+checks are run every five minutes.  If you want to change that then edit the `withSchedule()` call in
+`bootstrap/app.php`.  Again the laravel docs have some guidence for what you can do.
 
 By default the alerts will only be sent to the user every 60 minutes.  That's so they don't get bombarded with
 notifications every five minutes about a job that's failed to run.  If you want to alter that you can change the
@@ -141,7 +151,7 @@ default it's '[CRONMON]'.
 In that config file you can also change the default number of hours a job can fail for before it is sent to any 'fallback' email address for the job.  This is useful when, for instance, the primary user should get notified right away, but the 'fallback' will start to get notified if they haven't dealt with things after some time.  The default is 24hrs.
 
 If you want to change things about the actual email that is sent, have a look at `app/Notifications/JobHasGoneAwol.php`.
-Also have a read of the the laravel [notification docs](https://laravel.com/docs/5.3/notifications).
+Also have a read of the the laravel [notification docs](https://laravel.com/docs/13.x/notifications).
 
 ## Truncating the logs
 
@@ -251,7 +261,8 @@ php artisan cronmon:unsilence
 
 ## Tests
 
-You can run the test suite by running `vendor/bin/phpunit`.  It should cover most of the functionality.
+You can run the test suite by running `vendor/bin/phpunit` (SQLite in memory).  CI runs it against MySQL with
+`vendor/bin/phpunit -c phpunit.github.xml` on PHP 8.5 and 8.6, plus `vendor/bin/phpstan analyse`.
 
 ## Why not use PackageX which does the same...
 

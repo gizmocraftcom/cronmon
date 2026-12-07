@@ -1,11 +1,13 @@
 {
-    "name": "laravel/laravel",
+    "name": "gizmocraftcom/cronmon",
     "type": "project",
-    "description": "The Laravel Framework.",
+    "description": "Monitor cron jobs and alert when they go missing.",
     "keywords": [
-        "framework",
+        "cron",
+        "monitoring",
         "laravel"
     ],
+    "homepage": "https://github.com/gizmocraftcom/cronmon",
     "license": "MIT",
     "require": {
         "php": "^8.5",
